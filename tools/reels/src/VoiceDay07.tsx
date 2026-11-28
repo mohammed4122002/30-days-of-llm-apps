@@ -157,7 +157,7 @@ export const World7: React.FC<{plan: Plan}> = ({plan}) => {
 
 // ── أدوات المونتاج الجديدة ──
 // كلمة ضخمة بتنضرب بالشاشة (من كبير لطبيعي مع ضبابية) وبعدين بتطلع
-const Slam: React.FC<{at: number; out?: number; children: React.ReactNode; size?: number; gold?: boolean; y?: number; color?: string}> = ({at, out, children, size = 260, gold, y = 0, color = '#fff'}) => {
+export const Slam: React.FC<{at: number; out?: number; children: React.ReactNode; size?: number; gold?: boolean; y?: number; color?: string}> = ({at, out, children, size = 260, gold, y = 0, color = '#fff'}) => {
   const f = useCurrentFrame(); const k = sp(f - F(at), 11, 320); if (f < F(at)) return null;
   const o = out ? lerp(f, F(out), F(out) + 6, 1, 0) : 1; if (o <= 0) return null;
   const sh = f - F(at) < 8 ? (random('s' + f) - 0.5) * 30 * (1 - (f - F(at)) / 8) : 0;
@@ -168,22 +168,22 @@ const Slam: React.FC<{at: number; out?: number; children: React.ReactNode; size?
   </AbsoluteFill>;
 };
 // عنصر بيطلع ويختفي بنافذة زمنية
-const Win: React.FC<{a: number; b: number; children: React.ReactNode; style?: React.CSSProperties; from?: 'up' | 'down' | 'left' | 'right' | 'pop'}> = ({a, b, children, style, from = 'up'}) => {
+export const Win: React.FC<{a: number; b: number; children: React.ReactNode; style?: React.CSSProperties; from?: 'up' | 'down' | 'left' | 'right' | 'pop'}> = ({a, b, children, style, from = 'up'}) => {
   const f = useCurrentFrame(); if (f < F(a) - 1 || f > F(b) + 10) return null;
   const k = sp(f - F(a), 12, 220); const o = lerp(f, F(b), F(b) + 8, 1, 0);
   const d = (1 - Math.min(1, k)) * 140;
   const tr = from === 'up' ? `translateY(${-d}px)` : from === 'down' ? `translateY(${d}px)` : from === 'left' ? `translateX(${-d}px)` : from === 'right' ? `translateX(${d}px)` : `scale(${0.4 + 0.6 * k})`;
   return <div style={{position: 'absolute', opacity: Math.min(1, k * 2) * o, transform: tr, ...style}}>{children}</div>;
 };
-const Glass: React.FC<{children: React.ReactNode; style?: React.CSSProperties}> = ({children, style}) => (
+export const Glass: React.FC<{children: React.ReactNode; style?: React.CSSProperties}> = ({children, style}) => (
   <div style={{background: 'rgba(10,14,24,.78)', border: `3px solid ${GOLD_LT}`, borderRadius: 34, boxShadow: '0 30px 80px rgba(0,0,0,.6), 0 0 60px rgba(232,192,102,.18)', backdropFilter: 'blur(10px)', ...style}}>{children}</div>
 );
-const Center: React.FC<{children: React.ReactNode; top?: number}> = ({children, top = 300}) => (
+export const Center: React.FC<{children: React.ReactNode; top?: number}> = ({children, top = 300}) => (
   <div style={{position: 'absolute', top, left: 0, right: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', fontFamily: 'Cairo'}}>{children}</div>
 );
-const typed = (f: number, txt: string, a: number, b: number) => txt.slice(0, Math.floor(lerp(f, F(a), F(b), 0, txt.length)));
+export const typed = (f: number, txt: string, a: number, b: number) => txt.slice(0, Math.floor(lerp(f, F(a), F(b), 0, txt.length)));
 
-const Signature: React.FC<{T: (s: number) => number; a: number; b: number}> = ({T, a, b}) => {
+export const Signature: React.FC<{T: (s: number) => number; a: number; b: number}> = ({T, a, b}) => {
   const f = useCurrentFrame(); const reach = lerp(f, F(T(b)), F(T(b) + 0.9));
   return <>
     <Leak seed={4} frames={40} />

@@ -346,6 +346,49 @@ elif day == 7:   # «خريطة المعاني»: ضربات أقوى للتاي
     X.add(X.riser(1.2) * .4, v(151.79) - 1.2, .16)
     for i, m in enumerate([86, 90, 93, 98]): X.add(X.bell(m, 1.6), v(151.79) + i * .1, .12, (-.5, -.2, .2, .5)[i])
     chime(v(152.93), 98, .2)
+elif day == 8:   # «غرفة التحقيق»: أختام، طقطقة إبرة كشف الكذب، ونغمة «صادق» ناعمة
+    def soft_hit(at, g=.3): X.add(lp(X.impact(.5), 220), at, g)
+    def slam(at, g=.36): X.add(lp(X.impact(.6), 400), at, g); X.add(X.bell(74, 1.2), at, g * .4)
+    def stamp(at, g=.34): X.add(lp(X.impact(.35), 600), at, g); X.add(X.tick(70), at, g * .6)
+    def chime(at, m=88, g=.22): X.add(X.bell(m, 1.4), at, g)
+    def note(at, m=84, g=.18, pan=0): X.add(X.pluck(m, .35, .14, .45), at, g, pan)
+    def whip(at, g=.22, up=True): w = lp(X.whoosh(.45, up), 3200); X.add(w, at - .2, g)
+    def scribble(a, b, g=.07):
+        t = a
+        while t < b: X.add(X.tick(92 + int((t * 37) % 7)), v(t), g); t += .09
+    note(v(1.25), 79, .16); note(v(4.24), 84, .18)                                     # سؤال / جواب
+    chime(v(4.68), 91, .24); stamp(v(4.9), .3)                                        # ما بعرف ✓
+    slam(v(6.0), .3); slam(v(8.61), .36)                                              # أحلى جواب / ليش؟
+    for i, m in enumerate([84, 88, 91]): note(v(9.53) + i * .12, m, .14)              # التعريف
+    for i in range(3): X.add(X.tick(90), v(11.0) + i * .07, .2)                       # ضغطة متابعة
+    whip(v(17.4), .18); stamp(v(18.65), .34)                                          # ملف القضية / اليوم الثامن
+    note(v(19.38), 72, .16); soft_hit(v(23.18), .26)                                  # بتخترعه
+    scribble(27.3, 30.6)                                                              # ورقة الامتحان
+    soft_hit(v(30.7), .26); slam(v(33.38), .4)                                        # 0/10 / هلوسة!
+    whip(v(34.25), .2); note(v(37.24), 76, .18); soft_hit(v(40.5), .32)               # 40 بتتشقق
+    chime(v(38.77), 86, .18); note(v(41.09), 70, .18)
+    whip(v(43.8), .18); chime(v(45.12), 88, .2)
+    whip(v(50.6), .16); whip(v(51.22), .16); note(v(50.6), 84, .16); note(v(51.22), 88, .16)   # فقرتين
+    X.add(lp(X.whoosh(.6, True), 2500), v(52.9), .16)                                 # الملف بينفتح
+    stamp(v(58.2), .34); chime(v(60.07), 86, .18); note(v(62.75), 91, .18)            # صارمة / لا أعرف
+    whip(v(66.0), .18)
+    for i in range(8): X.add(X.key(), v(66.6) + i * .38, .1)
+    for tt, m in ((70.5, 79), (71.44, 81), (72.01, 84), (72.63, 86), (73.48, 91)): note(v(tt), m, .18)
+    chime(v(75.65), 84, .16)
+    note(v(79.64), 79, .16); soft_hit(v(81.8), .26); slam(v(82.35), .36)              # بالصيني!
+    chime(v(84.5), 91, .18)
+    for i in range(14): X.add(X.key(), v(90.2) + i * .26, .1)                         # تعديل التعليمات
+    note(v(95.93), 79, .16); chime(v(99.05), 91, .22)                                 # 21 ✓
+    note(v(101.8), 79, .16); chime(v(105.14), 93, .24); chime(v(105.2), 98, .14)      # لا أعرف
+    whip(v(106.8), .16); stamp(v(109.5), .34)                                         # ما اخترع ✓
+    whip(v(111.8), .18); chime(v(112.0), 88, .18)
+    note(v(117.74), 84, .18); note(v(119.63), 88, .18); stamp(v(124.04), .36); soft_hit(v(125.2), .22)   # منتج / لعبة
+    chime(v(125.85), 88, .18); whip(v(129.62), .16); chime(v(134.21), 88, .18)
+    X.add(X.tick(90), v(135.8), .22); chime(v(135.85), 93, .2); note(v(136.64), 86, .16)
+    slam(v(141.57), .3)
+    X.add(X.riser(1.2) * .4, v(144.89) - 1.2, .16)
+    for i, m in enumerate([86, 90, 93, 98]): X.add(X.bell(m, 1.6), v(144.89) + i * .1, .12, (-.5, -.2, .2, .5)[i])
+    chime(v(146.31), 98, .2)
 ting(SC['outro'][0] + .25, .5)
 sfx = X.master(END, wet=.18)
 

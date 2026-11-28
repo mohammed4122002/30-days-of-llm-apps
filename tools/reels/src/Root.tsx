@@ -32,6 +32,7 @@ export const Root: React.FC = () => (
     {CAR_DAYS.flatMap((d) => Array.from({length: CAR_N}).map((_, i) => <Still key={`car${d}-${i}`} id={`Car${String(d).padStart(2, '0')}-${i + 1}`} component={CarouselDay} defaultProps={{day: d, n: i + 1}} width={CAR_W} height={CAR_H} />))}
     <Still id="Cover06" component={ReelCover} defaultProps={{day: 6}} width={W} height={H} />
     <Still id="Cover07" component={ReelCover} defaultProps={{day: 7}} width={W} height={H} />
+    <Still id="Cover08" component={ReelCover} defaultProps={{day: 8}} width={W} height={H} />
     <Composition id="Voice01" component={VoiceReel} defaultProps={{day: 1}} durationInFrames={voiceFrames(1)} fps={30} width={W} height={H} />
     <Composition id="Voice02" component={VoiceReel} defaultProps={{day: 2}} durationInFrames={voiceFrames(2)} fps={30} width={W} height={H} />
     <Composition id="Voice02Short" component={VoiceReel} defaultProps={{day: 2, variant: 's'}} durationInFrames={voiceFrames(2, 's')} fps={30} width={W} height={H} />
@@ -45,6 +46,8 @@ export const Root: React.FC = () => (
     <Composition id="Voice06Short" component={VoiceReel} defaultProps={{day: 6, variant: 's'}} durationInFrames={voiceFrames(6, 's')} fps={30} width={W} height={H} />
     <Composition id="Voice07" component={VoiceReel} defaultProps={{day: 7}} durationInFrames={voiceFrames(7)} fps={30} width={W} height={H} />
     <Composition id="Voice07Short" component={VoiceReel} defaultProps={{day: 7, variant: 's'}} durationInFrames={voiceFrames(7, 's')} fps={30} width={W} height={H} />
+    <Composition id="Voice08" component={VoiceReel} defaultProps={{day: 8}} durationInFrames={voiceFrames(8)} fps={30} width={W} height={H} />
+    <Composition id="Voice08Short" component={VoiceReel} defaultProps={{day: 8, variant: 's'}} durationInFrames={voiceFrames(8, 's')} fps={30} width={W} height={H} />
     <Composition id="Energy00" component={Reel0Energy} durationInFrames={energy0Frames()} fps={30} width={W} height={H} />
     <Composition id="Reel0" component={Reel0} durationInFrames={REEL0_FRAMES} fps={30} width={W} height={H} />
     {Array.from({length: 30}, (_, i) => i + 1).map((n) => (

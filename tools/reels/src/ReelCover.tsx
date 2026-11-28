@@ -42,6 +42,8 @@ export const COVERS: Record<number, CoverData> = {
     pieces: [['file-pdf', 'PDF عربي'], ['scissors', 'تقطيع'], ['stack', 'بطاقات']], sep: 'none'},
   7: {day: 7, dark: true, phase: 'أسبوع الراغ', logo: 'huggingface', logoLabel: 'Embeddings · FAISS', line1: 'بحثت عن «مركبة»…', pre: 'جابلي', hl: 'السيارة', post: '!',
     pieces: [['bus', 'مركبة'], ['map-trifold', 'خريطة المعاني'], ['car-profile', 'سيارة']], sep: 'none'},
+  8: {day: 8, dark: false, phase: 'أسبوع الراغ', logo: 'langchain', logoLabel: 'RAG · اسأل ملفاتك', line1: 'سألته عن راتب المدير…', pre: 'قلّي:', hl: 'ما بعرف', post: '!',
+    pieces: [['question', 'سؤال'], ['file-magnifying-glass', 'من الدليل بس'], ['seal-check', 'صادق']], sep: 'none'},
 };
 
 export const ReelCover: React.FC<{day: number}> = ({day}) => {

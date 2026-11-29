@@ -44,6 +44,14 @@ export const COVERS: Record<number, CoverData> = {
     pieces: [['bus', 'مركبة'], ['map-trifold', 'خريطة المعاني'], ['car-profile', 'سيارة']], sep: 'none'},
   8: {day: 8, dark: false, phase: 'أسبوع الراغ', logo: 'langchain', logoLabel: 'RAG · اسأل ملفاتك', line1: 'سألته عن راتب المدير…', pre: 'قلّي:', hl: 'ما بعرف', post: '!',
     pieces: [['question', 'سؤال'], ['file-magnifying-glass', 'من الدليل بس'], ['seal-check', 'صادق']], sep: 'none'},
+  9: {day: 9, dark: false, phase: 'أسبوع RAG', logo: 'langchain', logoLabel: 'Hybrid Search · BM25', line1: 'الرقم مكتوب بالملف…', pre: 'والبوت', hl: 'ما لقاه', post: '!',
+    pieces: [['magnifying-glass', 'المعنى'], ['files', 'BM25'], ['seal-check', 'لقيناه']], sep: 'none'},
+  10: {day: 10, dark: false, phase: 'أسبوع RAG', logo: 'langchain', logoLabel: 'Citations · المصادر', line1: 'رسالة: 40 يوم إجازة…', pre: 'طلعت', hl: 'إشاعة', post: '!',
+    pieces: [['chat-circle-dots', 'جواب'], ['file-text', 'المصدر [1]'], ['seal-check', 'معلومة']], sep: 'none'},
+  11: {day: 11, dark: true, phase: 'أسبوع LangSmith', logo: 'langchain', logoLabel: 'LangSmith Tracing', line1: 'فتحت الصندوق الأسود…', pre: 'ولقيت', hl: '12.8 ثانية', post: '!',
+    pieces: [['airplane-tilt', 'الرحلة'], ['timer', 'الزمن'], ['coins', 'التكلفة']], sep: 'none'},
+  12: {day: 12, dark: false, phase: 'أسبوع LangSmith', logo: 'langchain', logoLabel: 'Golden Dataset', line1: 'قصيدة من محاسب؟ لأ…', pre: 'البوت بدّه', hl: 'امتحان', post: '!',
+    pieces: [['exam', '8 أسئلة'], ['warning', 'مقلب'], ['target', 'ثابت']], sep: 'none'},
 };
 
 export const ReelCover: React.FC<{day: number}> = ({day}) => {

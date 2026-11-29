@@ -389,6 +389,37 @@ elif day == 8:   # «غرفة التحقيق»: أختام، طقطقة إبرة
     X.add(X.riser(1.2) * .4, v(144.89) - 1.2, .16)
     for i, m in enumerate([86, 90, 93, 98]): X.add(X.bell(m, 1.6), v(144.89) + i * .1, .12, (-.5, -.2, .2, .5)[i])
     chime(v(146.31), 98, .2)
+elif day >= 9:   # ريلز القصص (لايت): مؤثرات من الخطة نفسها — دخول كل مشهد، ضربات hits، وقائمة sfx
+    def soft_hit(at, g=.3): X.add(lp(X.impact(.5), 220), at, g)
+    def stamp(at, g=.34): X.add(lp(X.impact(.35), 600), at, g); X.add(X.tick(70), at, g * .6)
+    def chime(at, m=88, g=.22): X.add(X.bell(m, 1.4), at, g)
+    def note(at, m=84, g=.18, pan=0): X.add(X.pluck(m, .35, .14, .45), at, g, pan)
+    def whip(at, g=.2, up=True): w = lp(X.whoosh(.45, up), 3200); X.add(w, at - .2, g)
+    for k, a, b in P['scenes'][1:]:
+        if k != 'outro': whip(a + OFF, .16)
+    for i, h in enumerate(P.get('hits', [])): note(v(h), (79, 84, 86, 88, 91)[i % 5], .15)
+    for e in P.get('sfx', []):
+        kind, at = e[0], v(e[1])
+        if kind == 'ring':
+            for r in range(int(e[2] if len(e) > 2 else 2)):
+                for q in range(8): X.add(X.bell(93 + (q % 2) * 4, .12), at + r * 1.0 + q * .06, .08)
+        elif kind == 'stamp': stamp(at, .34)
+        elif kind == 'hit': soft_hit(at, .3)
+        elif kind == 'chime': chime(at, e[2] if len(e) > 2 else 88, .2)
+        elif kind == 'pop': note(at, e[2] if len(e) > 2 else 86, .16)
+        elif kind == 'whip': whip(at, .2)
+        elif kind == 'riser': X.add(X.riser(1.0) * .45, at - 1.0, .18)
+        elif kind == 'type':
+            for q in range(int((e[2] - e[1]) / .12)): X.add(X.key(), at + q * .12, .1)
+        elif kind == 'tick':
+            for q in range(int((e[2] - e[1]) / .5)): X.add(X.tick(90), at + q * .5, .14)
+        elif kind == 'win':
+            for q, m in enumerate([84, 88, 91, 96]): X.add(X.bell(m, 1.4), at + q * .09, .12, (-.5, -.2, .2, .5)[q])
+    sg = [sc for sc in P['scenes'] if sc[0] == 'signature']
+    if sg:
+        at = sg[0][1] + OFF + 1.0
+        X.add(X.riser(1.0) * .4, at - 1.0, .16)
+        for i, m in enumerate([86, 90, 93, 98]): X.add(X.bell(m, 1.6), at + i * .1, .12, (-.5, -.2, .2, .5)[i])
 ting(SC['outro'][0] + .25, .5)
 sfx = X.master(END, wet=.18)
 

@@ -22,6 +22,7 @@ import {S7L, KIND7L} from './VoiceDay07L';
 import V7S from './voiceDay07s.json';
 import {S8, KIND8, World8} from './VoiceDay08';
 import V8 from './voiceDay08.json';
+import {S8L, KIND8L} from './VoiceDay08L';
 import V8S from './voiceDay08s.json';
 import {BassGlow, Grain, ProFx} from './voicePro';
 import {PaperWipe} from './storyKit';
@@ -402,9 +403,9 @@ const Opening: React.FC = () => {
   </AbsoluteFill>;
 };
 
-const SCENES: Record<number, Record<string, SceneFC>> = {1: S, 2: S2, 3: S3, 4: S4, 5: S5, 6: S6, 7: S7L, 8: S8, 9: S9, 10: S10, 11: S11, 12: S12};
-const WORLDS: Record<number, React.FC<{plan: Plan}>> = {8: World8};
-const KINDS: Record<number, Record<string, Kind>> = {1: KIND, 2: KIND2, 3: KIND3, 4: KIND4, 5: KIND5, 6: KIND6, 7: KIND7L, 8: KIND8, 9: KIND9, 10: KIND10, 11: KIND11, 12: KIND12};
+const SCENES: Record<number, Record<string, SceneFC>> = {1: S, 2: S2, 3: S3, 4: S4, 5: S5, 6: S6, 7: S7L, 8: S8L, 9: S9, 10: S10, 11: S11, 12: S12};
+const WORLDS: Record<number, React.FC<{plan: Plan}>> = {};
+const KINDS: Record<number, Record<string, Kind>> = {1: KIND, 2: KIND2, 3: KIND3, 4: KIND4, 5: KIND5, 6: KIND6, 7: KIND7L, 8: KIND8L, 9: KIND9, 10: KIND10, 11: KIND11, 12: KIND12};
 
 export const VoiceReel: React.FC<{day: number; variant?: string}> = ({day, variant = ''}) => {
   const P = PLANS[pid(day, variant)]; const SC = SCENES[day]; const KD = KINDS[day]; const total = voiceFrames(day, variant); const nn = String(day).padStart(2, '0');

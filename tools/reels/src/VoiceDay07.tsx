@@ -337,7 +337,7 @@ export const S7: Record<string, SceneFC> = {
       <Slam at={T(62.54)} out={T(64.3)} size={160} color="#9fd0f5">اسمه</Slam>
       <Slam at={T(64.49)} size={150} gold><span style={ltr}>Embeddings</span></Slam>
       <Win a={T(64.8)} b={T(66.2)} from="down" style={{top: 1040, left: 0, right: 0, textAlign: 'center'}}>
-        <div style={{fontFamily: 'Cairo', fontWeight: 800, fontSize: 60, color: '#fff'}}>إمبِدنغز</div></Win>
+        <div style={{fontFamily: 'Cairo', fontWeight: 800, fontSize: 52, color: '#fff', direction: 'rtl'}}>النص ← أرقام <span style={{...ltr, color: '#9fd0f5'}}>(Vectors)</span></div></Win>
     </>;
   },
   // «تخيّل خريطة ضخمة… كل جملة إلها بيت… الجيران… والقطة بحي ثاني خالص»
@@ -456,7 +456,7 @@ export const S7: Record<string, SceneFC> = {
     const T = (s: number) => s - t0;
     const M: [string, number][] = [['multilingual-e5', 142.34], ['bge-m3', 143.09], ['LaBSE', 143.55], ['؟؟؟', 144.42]];
     return <Center top={360}>
-      <In at={T(140.66)} pop><div style={{fontWeight: 800, fontSize: 76, color: '#fff', direction: 'rtl', textAlign: 'center', lineHeight: 1.3}}>جرّبت نماذج<br /><span style={goldText}>إمبِدنغز عربية</span>؟</div></In>
+      <In at={T(140.66)} pop><div style={{fontWeight: 800, fontSize: 76, color: '#fff', direction: 'rtl', textAlign: 'center', lineHeight: 1.3}}>جرّبت نماذج<br /><span style={goldText}><span style={ltr}>Embeddings</span> عربية</span>؟</div></In>
       <div style={{display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 22, marginTop: 50, width: 900}}>
         {M.map(([m, t], i) => <In key={m} at={T(t)} pop rot={i % 2 ? 12 : -12}><Glass style={{padding: '12px 32px', borderRadius: 99}}>
           <span style={{fontWeight: 800, fontSize: 46, color: GOLD_LT, ...ltr}}>{m}</span></Glass></In>)}

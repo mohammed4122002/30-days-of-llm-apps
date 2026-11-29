@@ -172,7 +172,10 @@ export const S8: Record<string, SceneFC> = {
     const open = lerp(f, F(T(52.9)), F(T(53.8)));
     const out1 = sp(f - F(T(50.6)), 12, 160), out2 = sp(f - F(T(51.22)), 12, 160);
     return <>
-      <Win a={T(43.8)} b={T(49.7)} from="up" style={{top: 340, left: 0, right: 0, display: 'flex', justifyContent: 'center'}}>
+      <Win a={T(43.79)} b={T(45.75)} from="up" style={{top: 330, left: 0, right: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8}}>
+        <div style={{background: INK, border: `4px solid ${GOLD_LT}`, borderRadius: 28, padding: '0 44px', fontFamily: 'Cairo', fontWeight: 800, fontSize: 110, ...goldText, ...ltr}}>RAG</div>
+        <div style={{fontFamily: 'Cairo', fontWeight: 800, fontSize: 40, color: '#e9e2cf', ...ltr}}>Retrieval-Augmented Generation</div></Win>
+      <Win a={T(45.83)} b={T(49.7)} from="up" style={{top: 340, left: 0, right: 0, display: 'flex', justifyContent: 'center'}}>
         <Pill size={50}><Icon name="map-trifold" size={50} color={INK} />السؤال ← خريطة المعاني (امبارح)</Pill></Win>
       <Center top={560}>
         <div style={{position: 'relative'}}>

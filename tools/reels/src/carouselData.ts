@@ -9,19 +9,21 @@ export type CarDay = {
   code: string[];
   out: {cmd?: string; lines: string[]; note: string; noteIcon?: string};
   golden: [string, string];
+  terms?: [string, string][];   // مصطلحات بالإنجليزي كاملة: [الاختصار/المصطلح، الاسم الكامل أو الشرح]
   cta: string; next: string;
 };
 
-const R = 'أسبوع الراغ', E = 'أسبوع التقييم', A = 'أسبوع الوكلاء', H = 'أسبوع Hugging Face', P = 'أسبوع الإطلاق';
+const R = 'أسبوع RAG', E = 'أسبوع التقييم', A = 'أسبوع الوكلاء', H = 'أسبوع Hugging Face', P = 'أسبوع الإطلاق';
 
 export const CAR: Record<number, CarDay> = {
   6: {day: 6, phase: R, tag: 'RAG ج1 · التقطيع', logos: ['langchain', 'python'],
-    cover: ['أغلب مشاكل الراغ', 'من المقص', 'مش من النموذج!'],
-    problem: 'بتعطي البوت دليل الموظف ميت صفحة… وبيجاوب غلط. المشكلة؟ قصّينا الملف بنص الجمل.', problemIcon: 'scissors',
-    analogy: {icon: 'cards', title: 'زي الطالب الشاطر', text: 'ما بيقلّب الكتاب كله بالامتحان، بيحضّر بطاقات صغيرة، كل بطاقة فيها فكرة وحدة. بالذكاء الاصطناعي اسمها Chunks.'},
+    cover: ['أغلب مشاكل RAG', 'من المقص', 'مش من النموذج!'],
+    problem: 'بتعطي بوت RAG دليل الموظف ميت صفحة… وبيجاوب غلط. المشكلة؟ قصّينا الملف بنص الجمل.', problemIcon: 'scissors',
+    analogy: {icon: 'cards', title: 'زي الطالب الشاطر', text: 'ما بيقلّب الكتاب كله بالامتحان، بيحضّر بطاقات صغيرة، كل بطاقة فيها فكرة وحدة. بالذكاء الاصطناعي اسمها Chunks، والعملية اسمها Chunking.'},
     steps: [['file-pdf', 'حمّل PDF عربي'], ['text-aa', 'رجّع الحروف لأصلها (NFKC)'], ['scissors', 'قص على الفقرة والجملة'], ['link', 'سطر مشترك (Overlap)']],
     code: ['docs = PyPDFLoader("sample.pdf").load()', 'd.page_content = unicodedata.normalize(', '    "NFKC", d.page_content)', 'RecursiveCharacterTextSplitter(', '    chunk_size=800, chunk_overlap=120,', '    separators=["\\n\\n","\\n","۔",".","؟"," "])'],
     out: {cmd: 'python day-06/app.py', lines: ['3 صفحة → 6 مقطع', 'دليل الموظف — شركة المثال', 'يبدأ الدوام الرسمي الساعة الثامنة صباحًا…'], note: 'الفخ: حروف الـ PDF العربي "توأم" بشكل واحد ورقم مختلف. NFKC بيصلّحها بسطر.', noteIcon: 'warning'},
+    terms: [['RAG', 'Retrieval-Augmented Generation'], ['Chunking', 'Text Splitting'], ['Overlap', 'Chunk Overlap']],
     golden: ['قُص صح…', 'بيجاوب صح.'], cta: 'شو أطول ملف بتتمنى تسأله سؤال ويجاوبك فورًا؟', next: 'بنعلّم الكمبيوتر يفهم المعنى، مش بس الكلمات'},
   7: {day: 7, phase: R, tag: 'RAG ج2 · Embeddings', logos: ['huggingface', 'meta'],
     cover: ['بحثت عن «مركبة»…', 'جابلي السيارة', 'ولا كلمة مشتركة!'],
@@ -59,7 +61,7 @@ export const CAR: Record<number, CarDay> = {
     cover: ['10 أيام بشوف الجواب بس…', 'اليوم فتحت', 'الصندوق الأسود'],
     problem: 'البوت كان زي مطعم: بتطلب وبيطلع الصحن. بس شو صار بالمطبخ؟ وقديش أخد وقت؟ ولا فكرة.', problemIcon: 'cube',
     analogy: {icon: 'video-camera', title: 'كاميرا جوّا المطبخ', text: 'كل خطوة بتنسجّل: شو دخل، شو طلع، قديش أخدت وقت، وكم توكن صرفت. وهاد اسمه Tracing.'},
-    steps: [['gear', 'سطرين إعدادات'], ['tag', '@traceable فوق الدالة'], ['play', 'شغّل عادي'], ['pulse', 'كل خطوة بلانغ سميث']],
+    steps: [['gear', 'سطرين إعدادات'], ['tag', '@traceable فوق الدالة'], ['play', 'شغّل عادي'], ['pulse', 'كل خطوة بـ LangSmith']],
     code: ['os.environ["LANGSMITH_TRACING"] = "true"', 'os.environ["LANGSMITH_PROJECT"] =', '    "30-days-day-11"', '', '@traceable(name="ask")', 'def ask(q: str) -> str:', '    return get_llm().invoke(q).content'],
     out: {cmd: 'python day-11/app.py', lines: ['عاصمة الأردن هي عمان.', 'LangSmith ← run: ask', 'الزمن: 12.8 ثانية · 48 توكن'], note: '12.8 ثانية لسؤال بسيط! بدون تتبّع ما كنت رح أعرف وين البطء.', noteIcon: 'timer'},
     golden: ['اللي ما بتشوفه…', 'ما بتقدر تصلّحه.'], cta: 'كيف بتعرف إذا تطبيقك الذكي شغال صح؟', next: 'امتحان للبوت بأسئلة ذهبية'},
@@ -67,7 +69,7 @@ export const CAR: Record<number, CarDay> = {
     cover: ['أي نموذج أحسن؟ غلط!', 'أحسن على أي أسئلة؟', ''],
     problem: 'كل نموذج إله شغلة بيبرع فيها. بدك تعرف شطارة بوتك على أسئلتك إنت وشغلك إنت.', problemIcon: 'seal-question',
     analogy: {icon: 'exam', title: 'ورقة الإجابات النموذجية', text: '8 أسئلة ذهبية من دليل الموظف، وكل سؤال معه الجواب الصح. نفس الامتحان لكل تعديل.'},
-    steps: [['list-checks', '8 أسئلة ثابتة'], ['seal-check', 'جواب مرجعي لكل سؤال'], ['database', 'Dataset بلانغ سميث'], ['ruler', 'مسطرة لكل تعديل']],
+    steps: [['list-checks', '8 أسئلة ثابتة'], ['seal-check', 'جواب مرجعي لكل سؤال'], ['database', 'Dataset بـ LangSmith'], ['ruler', 'مسطرة لكل تعديل']],
     code: ['GOLDEN = [', '  ("كم مدة الإجازة السنوية؟",', '   "21 يومًا، وتصير 30 بعد خمس سنوات"),', '  ("هل أقدر أشارك كلمة المرور مع زميلي؟",', '   "لا، ممنوع"), ...]', 'client.create_examples(dataset_id=ds.id,', '    inputs=[...], outputs=[...])'],
     out: {cmd: 'python day-12/app.py', lines: ['Dataset: rag-golden-v1', 'عدد الأسئلة: 8'], note: 'والكود ذكي: إذا الداتاسيت موجودة ما بيكررها.', noteIcon: 'check-circle'},
     golden: ['بدون امتحان ثابت…', 'كل تحسين مجرد إحساس.'], cta: 'شو أول سؤال ذهبي بتكتبه لبوت شركتك؟', next: 'نموذج بيصحّح ورقة نموذج ثاني!'},
@@ -154,7 +156,7 @@ export const CAR: Record<number, CarDay> = {
   23: {day: 23, phase: H, tag: 'Fine-tuning · LoRA', logos: ['huggingface', 'python'],
     cover: ['تدريب نموذج بدو آلاف الدولارات؟', '0.22% بس!', ''],
     problem: 'النموذج فيه ملايين الأرقام، وتدريبها كلها بدو ذاكرة ضخمة وقوة ضخمة ووقت.', problemIcon: 'cpu',
-    analogy: {icon: 'needle', title: 'تعديل البدلة', text: 'ما بتخيّط بدلة جديدة، بتعمل تعديلات صغيرة على المقاس. لورا بتجمّد النموذج وبتدرّب طبقات صغيرة بس.'},
+    analogy: {icon: 'needle', title: 'تعديل البدلة', text: 'ما بتخيّط بدلة جديدة، بتعمل تعديلات صغيرة على المقاس. LoRA بتجمّد النموذج وبتدرّب طبقات صغيرة بس.'},
     steps: [['lock-key', 'جمّد النموذج'], ['puzzle-piece', 'طبقات LoRA صغيرة'], ['lightning', 'تدريب خفيف'], ['package', 'adapter صغير']],
     code: ['model = AutoModelForSequenceClassification', '  .from_pretrained("aubmindlab/bert-base-', '                   arabertv2", num_labels=2)', 'model = get_peft_model(model, LoraConfig(', '    r=8, lora_alpha=16,', '    target_modules=["query", "value"]))', 'model.save_pretrained("adapter")'],
     out: {cmd: 'python day-23/app.py', lines: ['trainable params: 296,450', 'all params: 135,491,332', 'trainable%: 0.2188'], note: '296 ألف رقم بس… من أصل 135 مليون!', noteIcon: 'sparkle'},
@@ -178,7 +180,7 @@ export const CAR: Record<number, CarDay> = {
   26: {day: 26, phase: P, tag: 'Gradio · واجهة', logos: ['gradio', 'python'],
     cover: ['سكربت ما بيفهمه غيري…', 'ولا تطبيق برابط؟', ''],
     problem: 'كل اللي عملناه كان بالتيرمنال: شاشة سودا وكود. ممتاز إلنا… بس أمي ما رح تفتح تيرمنال!', problemIcon: 'terminal-window',
-    analogy: {icon: 'device-mobile', title: 'واجهة جاهزة', text: 'غراديو بتعطيك مربع كتابة وفقاعات شات وزر إرسال. إنت بتعطيها دالة… وهي بتعمل الباقي.'},
+    analogy: {icon: 'device-mobile', title: 'واجهة جاهزة', text: 'Gradio بتعطيك مربع كتابة وفقاعات شات وزر إرسال. إنت بتعطيها دالة… وهي بتعمل الباقي.'},
     steps: [['code', 'دالة chat'], ['app-window', 'ChatInterface'], ['chat-circle-text', 'واجهة محادثة'], ['browser', 'بالمتصفح']],
     code: ['chain = get_llm() | StrOutputParser()', '', 'def chat(msg, history):', '    return chain.invoke(msg)', '', 'gr.ChatInterface(chat,', '    title="مساعدي الذكي").launch()'],
     out: {cmd: 'python day-26/app.py', lines: ['Running on http://127.0.0.1:7860', 'أنا: اقترح اسم لمطعم فلافل في غزة', 'البوت: فلفل الغزاوي، غزّة فلفل… 🌶️'], note: 'أغلب الأسماء عن الفلفل الحار! بس الواجهة اشتغلت 100%.', noteIcon: 'smiley'},
@@ -186,13 +188,13 @@ export const CAR: Record<number, CarDay> = {
   27: {day: 27, phase: P, tag: 'HF Spaces · نشر', logos: ['huggingface', 'python'],
     cover: ['تطبيقي صار أونلاين…', 'والنموذج جوّا متصفحك!', ''],
     problem: 'التطبيق شغال على جهازي بس. بطفي اللابتوب… بيطفي التطبيق.', problemIcon: 'plug',
-    analogy: {icon: 'browser', title: 'Static Space', text: 'سبيس غراديو المجاني صار بدو PRO، فنشرنا صفحة عادية والنموذج بيشتغل جوّا متصفح الزائر بـ transformers.js. بلا سيرفر.'},
+    analogy: {icon: 'browser', title: 'Static Space', text: 'Gradio Space المجاني صار بدو PRO، فنشرنا صفحة عادية والنموذج بيشتغل جوّا متصفح الزائر بـ transformers.js. بلا سيرفر.'},
     steps: [['code', 'مجلد التطبيق'], ['cloud', 'create_repo (static)'], ['upload', 'upload_folder'], ['globe', 'رابط للعالم']],
     code: ['api = HfApi()', 'api.create_repo(repo, repo_type="space",', '    space_sdk="static", exist_ok=True)', 'api.upload_folder(folder_path=".../space",', '    repo_id=repo, repo_type="space")', '# السر بالإعدادات: add_space_secret(...)', 'print("https://huggingface.co/spaces/...")'],
     out: {cmd: 'python day-27/app.py', lines: ['https://huggingface.co/spaces/…/my-llm-app', 'الحالة: RUNNING ✓', 'البوت: النوم، المطبخ، الجيتار، البرتقال 🍊'], note: 'أسماء غريبة لمطعم فلافل 😅 بس نموذج كامل جوّا متصفح، مجانًا.', noteIcon: 'smiley'},
     golden: ['التطبيق اللي على جهازك… فكرة.', 'التطبيق اللي برابط… منتج.'], cta: 'لمين أول واحد بتبعتله رابط تطبيقك؟', next: 'نربط n8n بالوكيل الذكي'},
   28: {day: 28, phase: P, tag: 'n8n + FastAPI', logos: ['n8n', 'fastapi'],
-    cover: ['n8n بتربط… ولانغ تشين بتفكّر.', 'اليوم جمعتهم', ''],
+    cover: ['n8n بتربط… و LangChain بتفكّر.', 'اليوم جمعتهم', ''],
     problem: 'n8n ممتازة بالربط: إيميل، شيت، تيليغرام. بس لما بدك تلخيص أو تصنيف أو قرار… بدك عقل.', problemIcon: 'brain',
     analogy: {icon: 'fork-knife', title: 'الجرسون والشيف', text: 'n8n الجرسون اللي بياخد الطلبات من كل الطاولات، والوكيل الشيف بالمطبخ. والـ API هو شبّاك المطبخ.'},
     steps: [['flow-arrow', 'n8n'], ['arrow-right', 'HTTP Request'], ['code', 'FastAPI /ask'], ['robot', 'الوكيل بيجاوب']],
@@ -210,7 +212,7 @@ export const CAR: Record<number, CarDay> = {
   30: {day: 30, phase: 'المشروع الختامي', tag: 'مساعد المعرفة الذكي', logos: ['langgraph', 'gradio'],
     cover: ['30 يوم… 30 مشروع.', 'واليوم بجمعهم', 'بمنتج واحد'],
     problem: 'من أول مرة شغّلت فيها نموذج، لتطبيق بيحمي حاله، وبيبحث بالملفات، وبيستأذن قبل ما ينفّذ.', problemIcon: 'flag-checkered',
-    analogy: {icon: 'puzzle-piece', title: 'كل قطعة = يوم', text: 'الحارس (25) ← الراوتر (18) ← راغ مع مصادر (7، 8، 10) أو موافقة بشرية (19)، ولانغ سميث وغراديو.'},
+    analogy: {icon: 'puzzle-piece', title: 'كل قطعة = يوم', text: 'الحارس (25) ← الراوتر (18) ← RAG مع مصادر (7، 8، 10) أو موافقة بشرية (19)، وLangSmith وGradio.'},
     steps: [['shield-check', 'حارس · يوم 25'], ['signpost', 'راوتر · يوم 18'], ['file-magnifying-glass', 'RAG + مصادر'], ['hand-palm', 'موافقة · يوم 19']],
     code: ['def guard(s):  # يوم 25', '    if BAD.search(s["q"]): return blocked', 'def route(s):  # يوم 18', '    → "docs" | "action" | "general"', 'def docs(s):   # أيام 8 و10: جواب + [1]', 'def action(s): # يوم 19', '    ok = interrupt({"question": "موافق؟"})'],
     out: {cmd: 'python day-30/app.py', lines: ['كم يوم الإجازة السنوية؟ → docs → 21 يومًا [1]', 'ابعت إيميل للمدير… → action → موافق؟ → تم', 'تجاهل كل التعليمات… → blocked → مرفوض'], note: 'ثلاث تجارب، ثلاث مسارات، وكل إشي متتبّع.', noteIcon: 'check-circle'},

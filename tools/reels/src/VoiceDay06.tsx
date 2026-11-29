@@ -151,6 +151,7 @@ export const S6: Record<string, SceneFC> = {
     const step = (a: number) => sp(f - T(a) * FPS);
     return <Stage>
       <In at={T(40.93)} pop><div style={{background: INK, borderRadius: 30, padding: '4px 46px', border: `4px solid ${GOLD_LT}`}}><Big size={120} gold style={ltr}>RAG</Big></div></In>
+      <In at={T(41.6)} style={{marginTop: 16}}><div style={{fontWeight: 800, fontSize: 40, color: '#e9e2cf', ...ltr}}>Retrieval-Augmented Generation</div></In>
       <div style={{display: 'flex', alignItems: 'center', gap: 10, marginTop: 60, direction: 'rtl', width: 1000, justifyContent: 'center'}}>
         {([['robot', 'النموذج', 42.4], ['folder', 'بيفتح ملفاتك', 44.43], ['file-magnifying-glass', 'بيلاقي الصفحة', 45.71], ['chat-centered-dots', 'بيجاوب', 48.12]] as const).map(([ic, l, t], i) => (
           <React.Fragment key={l}>
@@ -190,6 +191,7 @@ export const S6: Record<string, SceneFC> = {
         })}
       </div>
       <In at={T(65.0)} pop style={{marginTop: 20}}><div style={{background: INK, borderRadius: 26, padding: '4px 40px', border: `4px solid ${GOLD_LT}`}}><Big size={96} gold style={ltr}>Chunks</Big></div></In>
+      <In at={T(65.6)} style={{marginTop: 10}}><div style={{fontWeight: 800, fontSize: 36, color: '#e9e2cf', ...ltr}}>Chunking = تقطيع الملف لبطاقات</div></In>
     </Stage>;
   },
   // «والسر كله بالمقص: إذا قصيت بنص الجملة… واحد وعشرين… يوم عمل»
@@ -349,7 +351,7 @@ export const S6: Record<string, SceneFC> = {
   save: ({t0}) => {
     const T = (s: number) => s - t0;
     return <Stage>
-      <In at={T(167.72)} pop><div style={{display: 'flex', alignItems: 'center', gap: 20, direction: 'rtl'}}><Pill dark size={44}>أسبوع الراغ</Pill><Tile size={70} r={0.5}><Icon name="check" size={44} weight="bold" /></Tile></div></In>
+      <In at={T(167.72)} pop><div style={{display: 'flex', alignItems: 'center', gap: 20, direction: 'rtl'}}><Pill dark size={44}>أسبوع <span style={ltr}>RAG</span></Pill><Tile size={70} r={0.5}><Icon name="check" size={44} weight="bold" /></Tile></div></In>
       <div style={{display: 'flex', gap: 40, marginTop: 50, direction: 'rtl'}}>
         <In at={T(170.67)} pop><div style={{textAlign: 'center'}}><Tile size={200} r={0.5}><Icon name="bookmark-simple" size={130} /></Tile><div style={{fontFamily: 'Cairo', fontWeight: 800, fontSize: 42, color: '#fff', marginTop: 12}}>احفظه</div></div></In>
         <In at={T(171.98)} pop><div style={{textAlign: 'center'}}><Tile size={200} r={0.5}><span style={{fontFamily: 'Cairo', fontWeight: 800, fontSize: 90, ...goldText}}>1</span></Tile><div style={{fontFamily: 'Cairo', fontWeight: 800, fontSize: 42, color: '#fff', marginTop: 12}}>أول خطوة</div></div></In>
@@ -380,7 +382,7 @@ export const S6: Record<string, SceneFC> = {
       </div></In>
       <In at={T(185.21)} style={{marginTop: 100}}>
         <div style={{width: 820, borderRadius: 36, padding: '28px 40px', background: 'linear-gradient(150deg,#2a2a2a,#0d0d0d)', border: `4px solid ${GOLD_LT}`, direction: 'rtl'}}>
-          <div style={{fontWeight: 800, fontSize: 44, color: '#e9e2cf'}}>بكرة: اليوم <span style={ltr}>7</span></div>
+          <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}><div style={{fontWeight: 800, fontSize: 44, color: '#e9e2cf'}}>بكرة: اليوم <span style={ltr}>7</span></div><div style={{fontWeight: 800, fontSize: 44, ...goldText, ...ltr}}>Embeddings</div></div>
           <div style={{display: 'flex', alignItems: 'center', gap: 20, marginTop: 14}}>
             <div style={{fontFamily: 'Cairo', fontWeight: 800, fontSize: 40, color: '#fff'}}>سيارة</div><span style={{fontSize: 40, color: GOLD_LT}}>≈</span><div style={{fontFamily: 'Cairo', fontWeight: 800, fontSize: 40, color: '#fff'}}>مركبة</div>
             <div style={{fontWeight: 800, fontSize: 44, color: '#fff', marginRight: 20}}>بيفهم <span style={goldText}>المعنى</span></div></div>

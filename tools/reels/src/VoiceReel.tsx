@@ -14,7 +14,6 @@ import {S5, KIND5} from './VoiceDay05';
 import V5 from './voiceDay05.json';
 import V5S from './voiceDay05s.json';
 import {S6, KIND6} from './VoiceDay06';
-import {S6B, KIND6B, World6} from './VoiceDay06b';
 import V6 from './voiceDay06.json';
 import V6S from './voiceDay06s.json';
 import {S7, KIND7, World7} from './VoiceDay07';
@@ -370,9 +369,9 @@ const Opening: React.FC = () => {
   </AbsoluteFill>;
 };
 
-const SCENES: Record<number, Record<string, SceneFC>> = {1: S, 2: S2, 3: S3, 4: S4, 5: S5, 6: S6B, 7: S7, 8: S8};
-const WORLDS: Record<number, React.FC<{plan: Plan}>> = {6: World6, 7: World7, 8: World8};
-const KINDS: Record<number, Record<string, Kind>> = {1: KIND, 2: KIND2, 3: KIND3, 4: KIND4, 5: KIND5, 6: KIND6B, 7: KIND7, 8: KIND8};
+const SCENES: Record<number, Record<string, SceneFC>> = {1: S, 2: S2, 3: S3, 4: S4, 5: S5, 6: S6, 7: S7, 8: S8};
+const WORLDS: Record<number, React.FC<{plan: Plan}>> = {7: World7, 8: World8};
+const KINDS: Record<number, Record<string, Kind>> = {1: KIND, 2: KIND2, 3: KIND3, 4: KIND4, 5: KIND5, 6: KIND6, 7: KIND7, 8: KIND8};
 
 export const VoiceReel: React.FC<{day: number; variant?: string}> = ({day, variant = ''}) => {
   const P = PLANS[pid(day, variant)]; const SC = SCENES[day]; const KD = KINDS[day]; const total = voiceFrames(day, variant); const nn = String(day).padStart(2, '0');

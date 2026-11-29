@@ -163,6 +163,10 @@ const T: Record<number, Theme> = {
   30: {name: 'certificate', dark: false, Bg: BG.certificate, cover: 'badge', steps: 'track', res: 'card', hl: 'gold', kicker: 'label'},
 };
 
+// يعزل أي تسلسل إنجليزي جوّا جملة عربية عشان ما يتقلب ترتيبه
+export const rich = (txt: React.ReactNode): React.ReactNode => typeof txt !== 'string' ? txt :
+  txt.split(/([A-Za-z@][A-Za-z0-9@#.\-_/+]*(?:[ ][A-Za-z0-9@#.\-_/+()]+)*)/).map((p, i) => i % 2 ? <bdi key={i} style={{direction: 'ltr', unicodeBidi: 'isolate', whiteSpace: 'nowrap'}}>{p}</bdi> : p);
+
 // ── أدوات المحتوى حسب العالم ──
 const useTok = (t: Theme) => ({fg: t.dark ? '#fff' : INK, sub: t.dark ? '#d9cfb3' : '#5b4a2a', acc: t.accent ?? (t.dark ? GOLD_LT : '#8F6A1F'),
   card: t.card ?? (t.dark ? {background: 'rgba(14,14,16,.82)', border: `3px solid ${GOLD_LT}`, borderRadius: 30, boxShadow: '0 24px 60px rgba(0,0,0,.5)'}
@@ -229,7 +233,7 @@ const SCover: React.FC<{t: Theme; d: CarDay}> = ({t, d}) => {
   const {fg, sub} = useTok(t);
   const num = <span style={{...goldText, ...ltr, filter: 'drop-shadow(0 6px 20px rgba(143,106,31,.35))'}}>{String(d.day).padStart(2, '0')}</span>;
   const lines = <>
-    <H1 t={t} size={84}>{d.cover[0]}</H1>
+    <H1 t={t} size={84}>{rich(d.cover[0])}</H1>
     <H1 t={t} size={98}><Hl t={t}>{d.cover[1]}</Hl></H1>
     {d.cover[2] ? <H1 t={t} size={74}>{d.cover[2]}</H1> : null}
   </>;
@@ -281,20 +285,26 @@ const SProblem: React.FC<{t: Theme; d: CarDay}> = ({t, d}) => {
     <div style={{display: 'flex', justifyContent: 'center', margin: '30px 0'}}>
       <div style={{position: 'relative'}}><Tile size={260} icon={d.problemIcon} t={t} />
         <div style={{position: 'absolute', top: -30, left: -40, fontWeight: 800, fontSize: 130, color: GOLD_LT, transform: 'rotate(-14deg)', textShadow: '0 6px 20px rgba(0,0,0,.4)'}}>؟</div></div></div>
-    <div style={{...card, padding: '36px 44px'}}><H1 t={t} size={58}><span style={{color: t.dark ? '#fff' : INK}}>{d.problem}</span></H1></div>
+    <div style={{...card, padding: '36px 44px'}}><H1 t={t} size={58}><span style={{color: t.dark ? '#fff' : INK}}>{rich(d.problem)}</span></H1></div>
   </div>;
 };
 
 const SAnalogy: React.FC<{t: Theme; d: CarDay}> = ({t, d}) => {
   const {card, acc} = useTok(t);
-  return <div style={{display: 'flex', flexDirection: 'column', gap: 36, height: '100%', justifyContent: 'center', paddingBottom: 40}}>
+  return <div style={{display: 'flex', flexDirection: 'column', gap: d.terms ? 22 : 36, height: '100%', justifyContent: 'center', paddingBottom: d.terms ? 0 : 40}}>
     <Kicker t={t} icon="lightbulb">ببساطة</Kicker>
-    <H1 t={t} size={88}><Hl t={t}>{d.analogy.title}</Hl></H1>
-    <div style={{display: 'flex', alignItems: 'center', gap: 34, marginTop: 20}}>
-      <Tile size={220} icon={d.analogy.icon} t={t} />
-      <div style={{flex: 1, ...card, padding: '30px 36px'}}><P t={t} size={44}>{d.analogy.text}</P></div>
+    <H1 t={t} size={d.terms ? 74 : 88}><Hl t={t}>{d.analogy.title}</Hl></H1>
+    <div style={{display: 'flex', alignItems: 'center', gap: 30, marginTop: d.terms ? 0 : 20}}>
+      <Tile size={d.terms ? 160 : 220} icon={d.analogy.icon} t={t} />
+      <div style={{flex: 1, ...card, padding: '30px 36px'}}><P t={t} size={d.terms ? 38 : 44}>{rich(d.analogy.text)}</P></div>
     </div>
-    <div style={{fontWeight: 800, fontSize: 34, color: acc, marginTop: 10}}>✦ {d.tag}</div>
+    {d.terms ? <div style={{display: 'flex', flexDirection: 'column', gap: 14, marginTop: 6}}>
+      <div style={{fontWeight: 800, fontSize: 30, color: acc}}>✦ المصطلحات</div>
+      {d.terms.map(([k, v]) => <div key={k} style={{display: 'flex', alignItems: 'center', gap: 18, direction: 'ltr', padding: '12px 24px', borderRadius: 18,
+        background: t.dark ? 'rgba(255,255,255,.06)' : 'rgba(255,255,255,.7)', border: `3px solid ${GOLD_LT}`}}>
+        <span style={{fontWeight: 800, fontSize: 40, ...goldText, ...(t.dark ? {} : {color: '#8F6A1F', WebkitTextFillColor: '#8F6A1F'})}}>{k}</span>
+        <span style={{fontWeight: 800, fontSize: 34, color: t.dark ? '#fff' : INK}}>= {v}</span></div>)}
+    </div> : <div style={{fontWeight: 800, fontSize: 34, color: acc, marginTop: 10}}>✦ {d.tag}</div>}
   </div>;
 };
 
@@ -368,7 +378,7 @@ const SResult: React.FC<{t: Theme; d: CarDay}> = ({t, d}) => {
     {box}
     <div style={{display: 'flex', alignItems: 'center', gap: 24, padding: '26px 30px', borderRadius: 28, background: t.dark ? GG : INK}}>
       <Ic n={o.noteIcon ?? 'sparkle'} s={70} c={t.dark ? INK : 'gold'} w="fill" />
-      <div style={{fontWeight: 800, fontSize: 40, lineHeight: 1.45, color: t.dark ? INK : '#fff', flex: 1}}>{o.note}</div></div>
+      <div style={{fontWeight: 800, fontSize: 40, lineHeight: 1.45, color: t.dark ? INK : '#fff', flex: 1}}>{rich(o.note)}</div></div>
   </div>;
 };
 
@@ -379,7 +389,7 @@ const SCta: React.FC<{t: Theme; d: CarDay}> = ({t, d}) => {
     <div><H1 t={t} size={66}>{d.golden[0]}</H1><H1 t={t} size={80}><Hl t={t}>{d.golden[1]}</Hl></H1></div>
     <div style={{...card, padding: '28px 34px'}}>
       <div style={{fontWeight: 800, fontSize: 32, color: sub}}>دورك ✍️</div>
-      <div style={{fontWeight: 800, fontSize: 46, color: fg, lineHeight: 1.4, marginTop: 6}}>{d.cta}</div></div>
+      <div style={{fontWeight: 800, fontSize: 46, color: fg, lineHeight: 1.4, marginTop: 6}}>{rich(d.cta)}</div></div>
     <div style={{display: 'flex', gap: 16, flexWrap: 'wrap'}}>
       {([['user-plus', 'تابعني'], ['bookmark-simple', 'احفظ'], ['paper-plane-tilt', 'شارك'], ['github-logo', 'الكود بأول تعليق']] as const).map(([ic, l], i) => (
         <span key={l} style={{display: 'inline-flex', alignItems: 'center', gap: 10, fontWeight: 800, fontSize: 32, padding: '10px 26px', borderRadius: 99,

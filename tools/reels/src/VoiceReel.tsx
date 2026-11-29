@@ -23,6 +23,15 @@ import {S8, KIND8, World8} from './VoiceDay08';
 import V8 from './voiceDay08.json';
 import V8S from './voiceDay08s.json';
 import {BassGlow, Grain, ProFx} from './voicePro';
+import {PaperWipe} from './storyKit';
+import {S9, KIND9} from './VoiceDay09';
+import V9 from './voiceDay09.json';
+import {S10, KIND10} from './VoiceDay10';
+import V10 from './voiceDay10.json';
+import {S11, KIND11} from './VoiceDay11';
+import V11 from './voiceDay11.json';
+import {S12, KIND12} from './VoiceDay12';
+import V12 from './voiceDay12.json';
 import {FollowCard} from './FollowCard';
 import {GOLD, GOLD_LT, H, INK, Icon, Logo, W, glossy, goldText} from './brand';
 import {BG, Confetti, Flash, Rays, Shake, Shock, Sign, Streaks, clamp, sp} from './EnergyReel';
@@ -31,7 +40,7 @@ import V1 from './voiceDay01.json';
 // ريل بصوت محمد: المشاهد والترجمة على توقيت الصوت (بالثواني من voiceDay01.json)
 // مفتاح الخطة: رقم اليوم + نسخة اختيارية ('s' = نسخة الترند القصيرة)
 type FullPlan = Plan & {pro?: boolean; hits?: number[]};
-const PLANS: Record<string, FullPlan> = {'1': V1 as any, '2': V2 as any, '2s': V2S as any, '3': V3 as any, '3s': V3S as any, '4': V4 as any, '4s': V4S as any, '5': V5 as any, '5s': V5S as any, '6': V6 as any, '6s': V6S as any, '7': V7 as any, '7s': V7S as any, '8': V8 as any, '8s': V8S as any};
+const PLANS: Record<string, FullPlan> = {'1': V1 as any, '2': V2 as any, '2s': V2S as any, '3': V3 as any, '3s': V3S as any, '4': V4 as any, '4s': V4S as any, '5': V5 as any, '5s': V5S as any, '6': V6 as any, '6s': V6S as any, '7': V7 as any, '7s': V7S as any, '8': V8 as any, '8s': V8S as any, '9': V9 as any, '10': V10 as any, '11': V11 as any, '12': V12 as any};
 const pid = (day: number, variant = '') => `${day}${variant}`;
 export const voiceFrames = (day: number, variant = '') => Math.round(PLANS[pid(day, variant)].end * FPS);
 const KIND: Record<string, Kind> = {hook: 'dark', four: 'dark', letsgo: 'gold', subs: 'sky', locked: 'dark', hf: 'dark', diff: 'gold', restaurant: 'dark',
@@ -292,6 +301,29 @@ const Captions: React.FC<{plan: Plan; kinds: Record<string, Kind>}> = ({plan, ki
   const page = plan.pages.find((p) => now >= p.s - 0.05 && now < p.e + 0.12);
   if (!page) return null;
   const dark = kinds[sc] === 'dark' || kinds[sc] === 'map'; const s = sp((now - page.s + 0.05) * FPS, 12, 260);
+  if ((plan as any).captionStyle === 'story') {
+    // لايت: 2-3 كلمات بحبر غامق وهالة بيضا، والكلمة الحالية عليها قلم تحديد ذهبي بيمشي، والمصطلحات بالإنجليزي بلون ذهبي غامق
+    const golds: string[] = (plan as any).goldWords ?? []; const k0 = Math.min(1, s);
+    const onDark = kinds[sc] === 'dark' || kinds[sc] === 'map';
+    return (
+      <div style={{position: 'absolute', top: 1335, left: 30, right: 30, display: 'flex', justifyContent: 'center', fontFamily: 'Cairo', pointerEvents: 'none'}}>
+        <div dir="rtl" lang="ar" style={{display: 'flex', gap: 22, whiteSpace: 'nowrap', opacity: Math.min(1, s * 2.2), transform: `translateY(${(1 - k0) * 26}px) scale(${0.92 + 0.08 * k0})`}}>
+          {page.w.map(([w, t], i) => {
+            const nxt = page.w[i + 1]?.[1] ?? page.e; const active = now >= t && now < nxt + 0.05; const said = now >= t;
+            const latin = /[A-Za-z0-9]/.test(w);
+            const isGold = latin || golds.some((g) => w.replace(/[؟!.،…]/g, '').includes(g));
+            const k = Math.min(1, sp((now - t) * FPS, 10, 320)); const bar = Math.min(1, Math.max(0, (now - t) / 0.18));
+            return <div key={i} style={{position: 'relative', fontWeight: 800, fontSize: 92, lineHeight: 1.3, padding: '0 10px', opacity: said ? 1 : 0.42, direction: latin ? 'ltr' : 'rtl', unicodeBidi: 'isolate',
+              transform: `scale(${active ? 1 + 0.08 * k : 1}) translateY(${active ? -5 * k : 0}px) rotate(${active ? -1.5 * k : 0}deg)`}}>
+              {active ? <div style={{position: 'absolute', right: 0, left: 'auto', top: '18%', height: '70%', width: `${bar * 100}%`, borderRadius: 16, background: 'linear-gradient(150deg,#FFE7A3,#E8C066)', boxShadow: '0 6px 0 #C9A24B', transform: 'skewX(-6deg)'}} /> : null}
+              <span style={{position: 'relative', color: onDark ? '#fff' : isGold && !active ? '#8F6A1F' : INK, WebkitTextStroke: onDark ? '0' : '14px #FFFDF6', paintOrder: 'stroke fill',
+                textShadow: onDark ? '0 6px 22px rgba(0,0,0,.85)' : '0 8px 18px rgba(90,60,10,.22)'}}>{w}</span>
+            </div>;
+          })}
+        </div>
+      </div>
+    );
+  }
   if ((plan as any).captionStyle === 'karaoke') {
     // كاريوكي: 2-3 كلمات، والكلمة الحالية ذهبية وتحتها خط قلم بيمشي معها
     const golds: string[] = (plan as any).goldWords ?? []; const k0 = Math.min(1, s);
@@ -369,9 +401,9 @@ const Opening: React.FC = () => {
   </AbsoluteFill>;
 };
 
-const SCENES: Record<number, Record<string, SceneFC>> = {1: S, 2: S2, 3: S3, 4: S4, 5: S5, 6: S6, 7: S7, 8: S8};
+const SCENES: Record<number, Record<string, SceneFC>> = {1: S, 2: S2, 3: S3, 4: S4, 5: S5, 6: S6, 7: S7, 8: S8, 9: S9, 10: S10, 11: S11, 12: S12};
 const WORLDS: Record<number, React.FC<{plan: Plan}>> = {7: World7, 8: World8};
-const KINDS: Record<number, Record<string, Kind>> = {1: KIND, 2: KIND2, 3: KIND3, 4: KIND4, 5: KIND5, 6: KIND6, 7: KIND7, 8: KIND8};
+const KINDS: Record<number, Record<string, Kind>> = {1: KIND, 2: KIND2, 3: KIND3, 4: KIND4, 5: KIND5, 6: KIND6, 7: KIND7, 8: KIND8, 9: KIND9, 10: KIND10, 11: KIND11, 12: KIND12};
 
 export const VoiceReel: React.FC<{day: number; variant?: string}> = ({day, variant = ''}) => {
   const P = PLANS[pid(day, variant)]; const SC = SCENES[day]; const KD = KINDS[day]; const total = voiceFrames(day, variant); const nn = String(day).padStart(2, '0');
@@ -381,15 +413,16 @@ export const VoiceReel: React.FC<{day: number; variant?: string}> = ({day, varia
     const from = Math.round((a + P.off) * FPS) + (k === 'hook' ? -Math.round(P.off * FPS) : 0); const to = Math.round((b + P.off) * FPS);
     const Sc = SC[k]; const kind = KD[k];
     return <Sequence key={k} name={k} from={from} durationInFrames={to - from}>
-      {kind === 'map' ? null : <BG kind={kind} />}{kind === 'dark' ? <Streaks dark /> : null}
+      {kind === 'map' || kind === 'paper' ? null : <BG kind={kind} />}{kind === 'dark' ? <Streaks dark /> : null}
       <Sc t0={k === 'hook' ? t0 - P.off : t0} />
-      {k !== 'hook' && k !== 'outro' && kind !== 'map' ? <Flash frames={4} color={kind === 'dark' ? '#E8C066' : '#FFF6DA'} /> : null}
+      {kind === 'paper' && k !== 'hook' ? <PaperWipe /> : null}
+      {k !== 'hook' && k !== 'outro' && kind !== 'map' && kind !== 'paper' ? <Flash frames={4} color={kind === 'dark' ? '#E8C066' : '#FFF6DA'} /> : null}
       {['four', 'hf', 'golden', 'warn', 'one', 'pipe'].includes(k) ? <Shock y="40%" color={kind === 'gold' ? INK : GOLD_LT} /> : null}
     </Sequence>;
   });
   return (
     <AbsoluteFill style={{background: '#000', fontFamily: 'Cairo'}}>
-      {P.pro ? <ProFx plan={P}>{WD ? <WD plan={P} /> : null}{scenes}<BassGlow src={mix} /></ProFx> : <>{WD ? <WD plan={P} /> : null}{scenes}</>}
+      {P.pro ? <ProFx plan={P}>{WD ? <WD plan={P} /> : null}{scenes}{(P as any).captionStyle === 'story' ? null : <BassGlow src={mix} />}</ProFx> : <>{WD ? <WD plan={P} /> : null}{scenes}</>}
       <Captions plan={P} kinds={KD} />
       {(P as any).follow ? <Sequence from={Math.round(((P as any).follow[0] + P.off) * FPS)} durationInFrames={Math.round(((P as any).follow[1] + 1) * FPS)}>
         <FollowCard at={0} hold={Math.round((P as any).follow[1] * FPS)} top={290} /></Sequence> : null}

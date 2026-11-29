@@ -14,6 +14,7 @@ import {VoiceReel, voiceFrames} from './VoiceReel';
 import {W, H} from './brand';
 import {Carousel05, CW, CH, C5_SLIDES} from './Carousel05';
 import {CarouselDay, CAR_DAYS, CAR_W, CAR_H, CAR_N} from './Carousels';
+import {KitTest} from './KitTest';
 
 export const Root: React.FC = () => (
   <>
@@ -32,7 +33,12 @@ export const Root: React.FC = () => (
     {CAR_DAYS.flatMap((d) => Array.from({length: CAR_N}).map((_, i) => <Still key={`car${d}-${i}`} id={`Car${String(d).padStart(2, '0')}-${i + 1}`} component={CarouselDay} defaultProps={{day: d, n: i + 1}} width={CAR_W} height={CAR_H} />))}
     <Still id="Cover06" component={ReelCover} defaultProps={{day: 6}} width={W} height={H} />
     <Still id="Cover07" component={ReelCover} defaultProps={{day: 7}} width={W} height={H} />
+    <Composition id="KitTest" component={KitTest} durationInFrames={60} fps={30} width={W} height={H} />
     <Still id="Cover08" component={ReelCover} defaultProps={{day: 8}} width={W} height={H} />
+    <Still id="Cover09" component={ReelCover} defaultProps={{day: 9}} width={W} height={H} />
+    <Still id="Cover10" component={ReelCover} defaultProps={{day: 10}} width={W} height={H} />
+    <Still id="Cover11" component={ReelCover} defaultProps={{day: 11}} width={W} height={H} />
+    <Still id="Cover12" component={ReelCover} defaultProps={{day: 12}} width={W} height={H} />
     <Composition id="Voice01" component={VoiceReel} defaultProps={{day: 1}} durationInFrames={voiceFrames(1)} fps={30} width={W} height={H} />
     <Composition id="Voice02" component={VoiceReel} defaultProps={{day: 2}} durationInFrames={voiceFrames(2)} fps={30} width={W} height={H} />
     <Composition id="Voice02Short" component={VoiceReel} defaultProps={{day: 2, variant: 's'}} durationInFrames={voiceFrames(2, 's')} fps={30} width={W} height={H} />
@@ -47,6 +53,10 @@ export const Root: React.FC = () => (
     <Composition id="Voice07" component={VoiceReel} defaultProps={{day: 7}} durationInFrames={voiceFrames(7)} fps={30} width={W} height={H} />
     <Composition id="Voice07Short" component={VoiceReel} defaultProps={{day: 7, variant: 's'}} durationInFrames={voiceFrames(7, 's')} fps={30} width={W} height={H} />
     <Composition id="Voice08" component={VoiceReel} defaultProps={{day: 8}} durationInFrames={voiceFrames(8)} fps={30} width={W} height={H} />
+    <Composition id="Voice09" component={VoiceReel} defaultProps={{day: 9}} durationInFrames={voiceFrames(9)} fps={30} width={W} height={H} />
+    <Composition id="Voice10" component={VoiceReel} defaultProps={{day: 10}} durationInFrames={voiceFrames(10)} fps={30} width={W} height={H} />
+    <Composition id="Voice11" component={VoiceReel} defaultProps={{day: 11}} durationInFrames={voiceFrames(11)} fps={30} width={W} height={H} />
+    <Composition id="Voice12" component={VoiceReel} defaultProps={{day: 12}} durationInFrames={voiceFrames(12)} fps={30} width={W} height={H} />
     <Composition id="Voice08Short" component={VoiceReel} defaultProps={{day: 8, variant: 's'}} durationInFrames={voiceFrames(8, 's')} fps={30} width={W} height={H} />
     <Composition id="Energy00" component={Reel0Energy} durationInFrames={energy0Frames()} fps={30} width={W} height={H} />
     <Composition id="Reel0" component={Reel0} durationInFrames={REEL0_FRAMES} fps={30} width={W} height={H} />

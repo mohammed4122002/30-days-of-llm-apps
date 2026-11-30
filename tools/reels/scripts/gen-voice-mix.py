@@ -395,7 +395,7 @@ elif day >= 9:   # ريلز القصص (لايت): مؤثرات من الخطة 
     def chime(at, m=88, g=.22): X.add(X.bell(m, 1.4), at, g)
     def note(at, m=84, g=.18, pan=0): X.add(X.pluck(m, .35, .14, .45), at, g, pan)
     def whip(at, g=.2, up=True): w = lp(X.whoosh(.45, up), 3200); X.add(w, at - .2, g)
-    for k, a, b in P['scenes'][1:]:
+    for k, a, b, *_ in P['scenes'][1:]:
         if k != 'outro': whip(a + OFF, .16)
     for i, h in enumerate(P.get('hits', [])): note(v(h), (79, 84, 86, 88, 91)[i % 5], .15)
     for e in P.get('sfx', []):

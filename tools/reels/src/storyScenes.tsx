@@ -48,8 +48,8 @@ export const IntroCard: React.FC<{T: (s: number) => number; day: number; me: num
           </div>
         </Pop>
       </At>
-      <At x={540} y={1330}>
-        <Pop at={T(today)} rot={-12}><Sticker size={60} rot={-4}>اليوم {ORD[day]}{stamp ? <span style={{fontSize: 40, color: '#8F6A1F'}}>· {stamp}</span> : null}</Sticker></Pop>
+      <At x={540} y={1290}>
+        <Pop at={T(today)} rot={-12}><Sticker size={48} rot={-4}>اليوم {ORD[day]}{stamp ? <span style={{fontSize: 40, color: '#8F6A1F'}}>· {stamp}</span> : null}</Sticker></Pop>
       </At>
     </Cam>
     <Burst at={T(today)} x={540} y={1110} />

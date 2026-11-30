@@ -38,6 +38,7 @@ export const Root: React.FC = () => (
     <Still id="Cover09" component={ReelCover} defaultProps={{day: 9}} width={W} height={H} />
     <Still id="Cover10" component={ReelCover} defaultProps={{day: 10}} width={W} height={H} />
     <Still id="Cover11" component={ReelCover} defaultProps={{day: 11}} width={W} height={H} />
+    <Still id="Cover13" component={ReelCover} defaultProps={{day: 13}} width={W} height={H} />
     <Still id="Cover12" component={ReelCover} defaultProps={{day: 12}} width={W} height={H} />
     <Composition id="Voice01" component={VoiceReel} defaultProps={{day: 1}} durationInFrames={voiceFrames(1)} fps={30} width={W} height={H} />
     <Composition id="Voice02" component={VoiceReel} defaultProps={{day: 2}} durationInFrames={voiceFrames(2)} fps={30} width={W} height={H} />
@@ -57,6 +58,8 @@ export const Root: React.FC = () => (
     <Composition id="Voice10" component={VoiceReel} defaultProps={{day: 10}} durationInFrames={voiceFrames(10)} fps={30} width={W} height={H} />
     <Composition id="Voice11" component={VoiceReel} defaultProps={{day: 11}} durationInFrames={voiceFrames(11)} fps={30} width={W} height={H} />
     <Composition id="Voice12" component={VoiceReel} defaultProps={{day: 12}} durationInFrames={voiceFrames(12)} fps={30} width={W} height={H} />
+    <Composition id="Voice13" component={VoiceReel} defaultProps={{day: 13}} durationInFrames={voiceFrames(13)} fps={30} width={W} height={H} />
+    <Composition id="Voice13Short" component={VoiceReel} defaultProps={{day: 13, variant: 's'}} durationInFrames={voiceFrames(13, 's')} fps={30} width={W} height={H} />
     <Composition id="Voice08Short" component={VoiceReel} defaultProps={{day: 8, variant: 's'}} durationInFrames={voiceFrames(8, 's')} fps={30} width={W} height={H} />
     <Composition id="Energy00" component={Reel0Energy} durationInFrames={energy0Frames()} fps={30} width={W} height={H} />
     <Composition id="Reel0" component={Reel0} durationInFrames={REEL0_FRAMES} fps={30} width={W} height={H} />

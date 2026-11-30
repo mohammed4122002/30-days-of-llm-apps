@@ -1,0 +1,8 @@
+{"h_teacher": 0.13, "h_assist": 5.76, "h_morning": 8.24, "h_student": 11.38, "h_zero": 13.82, "h_reveal": 14.41, "h_ai": 16.96,
+ "i_me": 20.1, "i_eng": 21.34, "i_series": 23.28, "i_daily": 25.18, "i_today": 28.26,
+ "p_exam": 31.52, "p_who": 35.6, "p_100": 37.24, "p_day": 38.78, "p_change": 40.28, "p_again": 43.0,
+ "j_assist": 45.42, "j_three": 51.92, "j_q": 53.97, "j_ref": 54.4, "j_bot": 55.86, "j_ask": 59.38, "j_10": 61.45, "j_term": 63.46,
+ "r_go": 68.97, "r_bot": 70.09, "r_grade": 72.38, "r_res": 75.3, "r_weak": 78.73,
+ "s_open": 83.75, "s_shock": 86.81, "s_ret": 88.57, "s_zero": 93.82, "s_leave": 94.75, "s_one": 100.27, "s_judgewrong": 103.67,
+ "t_q": 106.38, "t_ten": 110.87, "t_self": 113.87, "t_err": 115.38, "t_me": 122.6, "t_sample": 124.35, "t_small": 128.06, "t_strong": 132.83,
+ "g1": 136.52, "g2": 138.57, "c_gh": 140.74, "c_q": 145.02, "c_write": 150.28, "c_follow": 151.52, "c_next": 152.09, "sig_a": 160.3, "sig_b": 161.39}

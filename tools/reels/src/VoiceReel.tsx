@@ -26,6 +26,7 @@ import {S8L, KIND8L} from './VoiceDay08L';
 import V8S from './voiceDay08s.json';
 import {BassGlow, Grain, ProFx} from './voicePro';
 import {PaperWipe} from './storyKit';
+import {Frame as SigFrame, Headline as SigHeadline, SignalBG} from './signalKit';
 import {S9, KIND9} from './VoiceDay09';
 import V9 from './voiceDay09.json';
 import {S10, KIND10} from './VoiceDay10';
@@ -37,6 +38,8 @@ import V12 from './voiceDay12.json';
 import {S13, KIND13} from './VoiceDay13';
 import V13 from './voiceDay13.json';
 import V13S from './voiceDay13s.json';
+import {S14, KIND14} from './VoiceDay14';
+import V14 from './voiceDay14.json';
 import {FollowCard} from './FollowCard';
 import {GOLD, GOLD_LT, H, INK, Icon, Logo, W, glossy, goldText} from './brand';
 import {BG, Confetti, Flash, Rays, Shake, Shock, Sign, Streaks, clamp, sp} from './EnergyReel';
@@ -45,7 +48,7 @@ import V1 from './voiceDay01.json';
 // ريل بصوت محمد: المشاهد والترجمة على توقيت الصوت (بالثواني من voiceDay01.json)
 // مفتاح الخطة: رقم اليوم + نسخة اختيارية ('s' = نسخة الترند القصيرة)
 type FullPlan = Plan & {pro?: boolean; hits?: number[]};
-const PLANS: Record<string, FullPlan> = {'1': V1 as any, '2': V2 as any, '2s': V2S as any, '3': V3 as any, '3s': V3S as any, '4': V4 as any, '4s': V4S as any, '5': V5 as any, '5s': V5S as any, '6': V6 as any, '6s': V6S as any, '7': V7 as any, '7s': V7S as any, '8': V8 as any, '8s': V8S as any, '9': V9 as any, '10': V10 as any, '11': V11 as any, '12': V12 as any, '13': V13 as any, '13s': V13S as any};
+const PLANS: Record<string, FullPlan> = {'1': V1 as any, '2': V2 as any, '2s': V2S as any, '3': V3 as any, '3s': V3S as any, '4': V4 as any, '4s': V4S as any, '5': V5 as any, '5s': V5S as any, '6': V6 as any, '6s': V6S as any, '7': V7 as any, '7s': V7S as any, '8': V8 as any, '8s': V8S as any, '9': V9 as any, '10': V10 as any, '11': V11 as any, '12': V12 as any, '13': V13 as any, '13s': V13S as any, '14': V14 as any};
 const pid = (day: number, variant = '') => `${day}${variant}`;
 export const voiceFrames = (day: number, variant = '') => Math.round(PLANS[pid(day, variant)].end * FPS);
 const KIND: Record<string, Kind> = {hook: 'dark', four: 'dark', letsgo: 'gold', subs: 'sky', locked: 'dark', hf: 'dark', diff: 'gold', restaurant: 'dark',
@@ -306,6 +309,9 @@ const Captions: React.FC<{plan: Plan; kinds: Record<string, Kind>}> = ({plan, ki
   const page = plan.pages.find((p) => now >= p.s - 0.05 && now < p.e + 0.12);
   if (!page) return null;
   const dark = kinds[sc] === 'dark' || kinds[sc] === 'map'; const s = sp((now - page.s + 0.05) * FPS, 12, 260);
+  if ((plan as any).captionStyle === 'signal') {
+    return <SigHeadline pages={plan.pages} now={now} golds={(plan as any).goldWords ?? []} kicker={((plan as any).kickers ?? {})[sc]} />;
+  }
   if ((plan as any).captionStyle === 'story') {
     // لايت: 2-3 كلمات بحبر غامق وهالة بيضا، والكلمة الحالية عليها قلم تحديد ذهبي بيمشي، والمصطلحات بالإنجليزي بلون ذهبي غامق
     const golds: string[] = (plan as any).goldWords ?? []; const k0 = Math.min(1, s);
@@ -406,9 +412,9 @@ const Opening: React.FC = () => {
   </AbsoluteFill>;
 };
 
-const SCENES: Record<number, Record<string, SceneFC>> = {1: S, 2: S2, 3: S3, 4: S4, 5: S5, 6: S6, 7: S7L, 8: S8L, 9: S9, 10: S10, 11: S11, 12: S12, 13: S13};
+const SCENES: Record<number, Record<string, SceneFC>> = {1: S, 2: S2, 3: S3, 4: S4, 5: S5, 6: S6, 7: S7L, 8: S8L, 9: S9, 10: S10, 11: S11, 12: S12, 13: S13, 14: S14};
 const WORLDS: Record<number, React.FC<{plan: Plan}>> = {};
-const KINDS: Record<number, Record<string, Kind>> = {1: KIND, 2: KIND2, 3: KIND3, 4: KIND4, 5: KIND5, 6: KIND6, 7: KIND7L, 8: KIND8L, 9: KIND9, 10: KIND10, 11: KIND11, 12: KIND12, 13: KIND13};
+const KINDS: Record<number, Record<string, Kind>> = {1: KIND, 2: KIND2, 3: KIND3, 4: KIND4, 5: KIND5, 6: KIND6, 7: KIND7L, 8: KIND8L, 9: KIND9, 10: KIND10, 11: KIND11, 12: KIND12, 13: KIND13, 14: KIND14};
 
 export const VoiceReel: React.FC<{day: number; variant?: string}> = ({day, variant = ''}) => {
   const P = PLANS[pid(day, variant)]; const SC = SCENES[day]; const KD = KINDS[day]; const total = voiceFrames(day, variant); const nn = String(day).padStart(2, '0');
@@ -427,11 +433,12 @@ export const VoiceReel: React.FC<{day: number; variant?: string}> = ({day, varia
   });
   return (
     <AbsoluteFill style={{background: '#000', fontFamily: 'Cairo'}}>
+      {(P as any).captionStyle === 'signal' ? <SignalBG /> : null}
       {P.pro ? <ProFx plan={P}>{WD ? <WD plan={P} /> : null}{scenes}{(P as any).captionStyle === 'story' ? null : <BassGlow src={mix} />}</ProFx> : <>{WD ? <WD plan={P} /> : null}{scenes}</>}
       <Captions plan={P} kinds={KD} />
       {(P as any).follow ? <Sequence from={Math.round(((P as any).follow[0] + P.off) * FPS)} durationInFrames={Math.round(((P as any).follow[1] + 1) * FPS)}>
         <FollowCard at={0} hold={Math.round((P as any).follow[1] * FPS)} top={290} /></Sequence> : null}
-      <Top day={day} total={total} />
+      {(P as any).captionStyle === 'signal' ? <SigFrame left={(P as any).hud?.[0] ?? '30 DAYS · LLM APPS'} right={(P as any).hud?.[1] ?? `DAY ${day} · AI`} accent={GOLD_LT} /> : <Top day={day} total={total} />}
       <Opening />
       {P.pro ? <Grain /> : null}
       <Audio src={staticFile(mix)} />

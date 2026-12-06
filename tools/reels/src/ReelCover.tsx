@@ -52,6 +52,8 @@ export const COVERS: Record<number, CoverData> = {
     pieces: [['airplane-tilt', 'الرحلة'], ['timer', 'الزمن'], ['coins', 'التكلفة']], sep: 'none'},
   13: {day: 13, dark: false, phase: 'أسبوع LangSmith', logo: 'langchain', logoLabel: 'LLM-as-a-Judge', line1: 'جوابي صح… وحاطّلي', pre: '', hl: 'صفر', post: '!',
     pieces: [['exam', 'ورقة'], ['scales', 'الحَكَم'], ['seal-check', 'صحّح المصحّح']], sep: 'none'},
+  14: {day: 14, dark: true, phase: 'أسبوع LangSmith', logo: 'langchain', logoLabel: 'LangSmith Experiments', line1: 'النموذج الأشهر…', pre: 'مش دايمًا', hl: 'الأحسن', post: '!',
+    pieces: [['scales', 'نفس الامتحان'], ['timer', '51s ضد 290s'], ['trophy', 'الأرقام بتحسم']], sep: 'none'},
   12: {day: 12, dark: false, phase: 'أسبوع LangSmith', logo: 'langchain', logoLabel: 'Golden Dataset', line1: 'قصيدة من محاسب؟ لأ…', pre: 'البوت بدّه', hl: 'امتحان', post: '!',
     pieces: [['exam', '8 أسئلة'], ['warning', 'مقلب'], ['target', 'ثابت']], sep: 'none'},
 };

@@ -10,7 +10,9 @@ import {FPS, ltr} from './voiceKit';
 //  شريط HUD فوق، العنوان فوق هو الكابشن (كلمة كلمة)، وبالنص واجهة حقيقية وحدة مع مؤشر «أنت».
 // ════════════════════════════════════════════════════════════════════
 
-export const F = (s: number) => s * FPS;
+export let SPEED = 1;
+export const setSpeed = (k: number) => { SPEED = k || 1; };
+export const F = (s: number) => (s * FPS) / SPEED;   // الأزمنة بالكود بثواني التسجيل الأصلي
 export const BG0 = '#0A0908';
 export const CARD = '#15120F';
 export const LINE = 'rgba(255,255,255,.09)';
@@ -57,6 +59,7 @@ export const Headline: React.FC<{pages: Page[]; now: number; golds: string[]; ki
     else { cur.w.push(...p.w); cur.e = p.e; }
     if (/[.!؟?…:]$/.test(p.w[p.w.length - 1][0])) cur = null;
   }
+  const _i = 0;
   const i = sents.findIndex((x, k) => now >= x.s - 0.08 && now < (sents[k + 1]?.s ?? x.e + 0.8) - 0.04);
   if (i < 0) return null;
   const S = sents[i]; const nextS = sents[i + 1]?.s ?? S.e + 0.8;
@@ -69,9 +72,9 @@ export const Headline: React.FC<{pages: Page[]; now: number; golds: string[]; ki
       {S.w.map(([w, t], j) => {
         const said = now >= t - 0.04; const latin = /[A-Za-z0-9]/.test(w);
         const gold = latin || golds.some((g) => w.replace(/[؟!.،…«»]/g, '').includes(g));
-        const wk = lerp((now - t) * FPS, -1, 5);
+        const wk = lerp((now - t) * FPS, -1, 5); const nt = S.w[j + 1]?.[1] ?? S.e; const act = now >= t && now < nt; const pk = act ? Math.sin(Math.min(1, (now - t) * FPS / 6) * Math.PI) : 0;
         return <span key={j} style={{display: 'inline-block', margin: '0 10px', direction: latin ? 'ltr' : 'rtl', unicodeBidi: 'isolate',
-          color: gold ? GOLD_LT : '#fff', opacity: said ? 0.35 + 0.65 * wk : 0.22, filter: said ? `blur(${(1 - wk) * 6}px)` : 'none',
+          color: gold ? GOLD_LT : '#fff', opacity: said ? 0.35 + 0.65 * wk : 0.22, transform: `scale(${1 + 0.14 * pk}) translateY(${-6 * pk}px)`, filter: said ? `blur(${(1 - wk) * 6}px)` : 'none',
           textShadow: gold && said ? '0 0 30px rgba(232,192,102,.45)' : 'none'}}>{w}</span>;
       })}
     </div>

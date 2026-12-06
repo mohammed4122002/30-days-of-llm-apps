@@ -52,6 +52,12 @@ words.sort(key=lambda x: x[1])
 for a, b in zip(words, words[1:]):
     if b[1] <= a[1]: b[1] = round(a[1] + 0.05, 2)
 
+SPEED = S.get('SPEED', 1)
+if SPEED != 1:   # تسريع الصوت بدون ما تتغير النبرة، وكل الأزمنة بتنقسم
+    tmp = wav_out + '.tmp.wav'; shutil.move(wav_out, tmp)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp, '-af', f'atempo={SPEED}', wav_out], check=True); os.remove(tmp)
+    for w in words: w[1] = round(w[1] / SPEED, 2); w[2] = round(w[2] / SPEED, 2)
+    dur = dur / SPEED
 # صفحات: 2-3 كلمات، كسر عند فجوة > 0.3ث، أو > 16 حرف، أو علامة ترقيم
 pages, cur = [], []
 def flush():
@@ -69,12 +75,13 @@ scenes = S['SCENES']
 voice_end = round(dur, 2)
 sc = []
 for i, (k, a) in enumerate(scenes):
-    b = scenes[i + 1][1] if i + 1 < len(scenes) else voice_end
-    sc.append([k, a, b])
+    b = scenes[i + 1][1] if i + 1 < len(scenes) else voice_end * SPEED
+    sc.append([k, round(a / SPEED, 3), round(b / SPEED, 3), a] if SPEED != 1 else [k, a, b])
 sc.append(['outro', voice_end, round(voice_end + 1.1, 2)])
 off = 0.2
 plan = {'off': off, 'voiceDur': voice_end, 'end': round(voice_end + off + 1.1, 2), 'pro': True, 'sound': 'soft', 'captionStyle': 'story'}
 plan.update(S.get('EXTRA', {}))
+if SPEED != 1: plan['speed'] = SPEED
 plan['scenes'] = sc; plan['pages'] = pages
 json.dump(plan, open(os.path.join(REELS, 'src', f'voiceDay{day:02d}.json'), 'w', encoding='utf-8'), ensure_ascii=False)
 print(f'day {day}: {len(words)} words, {len(pages)} pages, voice {voice_end}s')

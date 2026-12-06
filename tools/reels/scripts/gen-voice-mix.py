@@ -16,11 +16,12 @@ P = json.load(open(os.path.join(REELS, 'src', f'voiceDay{NN}.json'), encoding='u
 OFF, END = P['off'], P['end']
 SC = {sc[0]: (sc[1] + OFF, sc[2] + OFF) for sc in P['scenes']}
 def v(s):                                                 # من زمن الصوت الأصلي لزمن الفيديو
-    if 'segments' not in P: return s + OFF
+    if 'segments' not in P: return s / P.get('speed', 1) + OFF
     for a, b, n in P['segments']:                          # النسخة القصيرة: المؤثرات خارج المقاطع بتنشال
         if a - 1e-6 <= s < b: return n + (s - a) + OFF
     return -100.0
 INTRO_END = P['scenes'][1][1] + OFF
+HYPE = P.get('sound') == 'hype'
 SOFT = P.get('sound') == 'soft'                           # ملف صوت ناعم: موسيقى أهدى ومؤثرات أقل وأنعم                       # الإيقاع بيدخل بعد ثاني مشهد (الخطّاف)
 
 # ── الصوت ──
@@ -31,7 +32,7 @@ if sr != SR: vo = resample_poly(vo, SR, sr)
 voice = np.zeros(int(END * SR) + SR); i0 = int(OFF * SR); voice[i0:i0 + len(vo)] = vo[: len(voice) - i0]
 
 # ── الموسيقى: جروف تقني هادي 100 BPM ──
-BPM = 100; BEAT = 60 / BPM
+BPM = 128 if HYPE else 100; BEAT = 60 / BPM
 T = Track(END, seed=11 + day)
 PROG = [[62, 65, 69], [58, 62, 65], [65, 69, 72], [60, 64, 67]]
 ROOTS = [38, 34, 41, 36]
@@ -39,8 +40,14 @@ nb = int(END / BEAT)
 bed = np.zeros(T.n)
 for q in range(nb):
     at = q * BEAT; bar = q // 4; ch = PROG[bar % 4]; root = ROOTS[bar % 4]
-    intro = at < INTRO_END; outro = at > SC['outro'][0] + .3
-    if not outro:
+    intro = (at < INTRO_END) and not HYPE; outro = at > SC['outro'][0] + .3
+    if not outro and HYPE:   # هايب: كيك كل ضربة، تصفيق 2 و4، هاي هات 16، بيس على النص
+        T.add(T.kick(.9), at, .85)
+        if q % 2 == 1: T.add(T.clap(), at, .5, .1)
+        for h in range(4): T.add(T.hat(h == 2), at + h * BEAT / 4, .32 if h % 2 else .2, .3 if h % 2 else -.3)
+        T.add(T.pluck(root - 12, .3, .1, .5), at + BEAT / 2, .5)
+        if bar % 2 == 1 and q % 2 == 0: T.add(T.pluck(ch[q % 3] + 12, .25, .08, 1.0), at + BEAT * .75, .18, .4)
+    elif not outro:
         if SOFT:   # كيك ناعم ببداية كل مازورة، وبدون تصفيق، وهاي هات خفيف، وبيانو بدل النقر
             if q % 4 == 0 and not intro: T.add(T.kick(.45), at, .5)
             T.add(T.hat(), at + BEAT / 2, .18, .3)
@@ -63,7 +70,7 @@ music = T.master(END, wet=.25)
 # ── ducking: الموسيقى بتنزل لما محمد يحكي ──
 win = int(.03 * SR); e = np.sqrt(np.convolve(voice ** 2, np.ones(win) / win, 'same'))
 e = np.convolve(e, np.ones(int(.25 * SR)) / int(.25 * SR), 'same'); e = e / (e.max() + 1e-9)
-duck = 1 - (.72 if SOFT else .62) * np.clip(e * 3.5, 0, 1)
+duck = 1 - (.72 if SOFT else .5 if HYPE else .62) * np.clip(e * 3.5, 0, 1)
 music *= duck[: len(music), None] if len(duck) >= len(music) else np.pad(duck, (0, len(music) - len(duck)), constant_values=1)[:, None]
 
 # ── المؤثرات ──
@@ -397,7 +404,9 @@ elif day >= 9:   # ريلز القصص (لايت): مؤثرات من الخطة 
     def whip(at, g=.2, up=True): w = lp(X.whoosh(.45, up), 3200); X.add(w, at - .2, g)
     for k, a, b, *_ in P['scenes'][1:]:
         if k != 'outro': whip(a + OFF, .16)
-    for i, h in enumerate(P.get('hits', [])): note(v(h), (79, 84, 86, 88, 91)[i % 5], .15)
+    for i, h in enumerate(P.get('hits', [])):
+        note(v(h), (79, 84, 86, 88, 91)[i % 5], .15)
+        if HYPE: X.add(X.impact(.5), v(h), .34); X.add(lp(X.whoosh(.25, False), 4000), v(h) - .25, .12)
     for e in P.get('sfx', []):
         kind, at = e[0], v(e[1])
         if kind == 'ring':
@@ -425,7 +434,7 @@ sfx = X.master(END, wet=.18)
 
 # ── الماستر ──
 L = min(len(music), len(sfx), len(voice))
-mix = voice[:L, None] * 1.0 + music[:L] * (.26 if SOFT else .30) + sfx[:L] * (.42 if SOFT else .55)
+mix = voice[:L, None] * 1.0 + music[:L] * (.26 if SOFT else .36 if HYPE else .30) + sfx[:L] * (.42 if SOFT else .62 if HYPE else .55)
 mix = mix / (np.max(np.abs(mix)) + 1e-9) * .89
 tmp = os.path.join(REELS, 'public', 'audio', 'voice', f'day-{NN}-mix-pre.wav')
 out = os.path.join(REELS, 'public', 'audio', 'voice', f'day-{NN}-mix.wav')

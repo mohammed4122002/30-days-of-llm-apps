@@ -26,7 +26,15 @@ import {S8L, KIND8L} from './VoiceDay08L';
 import V8S from './voiceDay08s.json';
 import {BassGlow, Grain, ProFx} from './voicePro';
 import {PaperWipe} from './storyKit';
-import {Frame as SigFrame, Headline as SigHeadline, SignalBG} from './signalKit';
+import {Frame as SigFrame, Headline as SigHeadline, SignalBG, setSpeed} from './signalKit';
+
+const SigPunch: React.FC<{plan: any; children: React.ReactNode}> = ({plan, children}) => {
+  const f = useCurrentFrame(); const t = f / FPS - plan.off; const sp_ = plan.speed ?? 1;
+  const beat = 60 / (plan.sound === 'hype' ? 128 : 100); const ph = ((t + 10) % beat) / beat; const pulse = Math.exp(-ph * 7) * (plan.sound === 'hype' ? 1 : 0);
+  let hit = 0; for (const h of plan.hits ?? []) { const d = (t - h / sp_) * FPS; if (d >= 0 && d < 12) hit = Math.max(hit, Math.exp(-d / 3.5)); }
+  const sx = hit > 0.05 ? Math.sin(f * 2.7) * 9 * hit : 0, sy = hit > 0.05 ? Math.cos(f * 3.1) * 7 * hit : 0;
+  return <AbsoluteFill style={{transform: `translate(${sx}px,${sy}px) scale(${1 + 0.012 * pulse + 0.06 * hit})`}}>{children}</AbsoluteFill>;
+};
 import {S9, KIND9} from './VoiceDay09';
 import V9 from './voiceDay09.json';
 import {S10, KIND10} from './VoiceDay10';
@@ -417,7 +425,7 @@ const WORLDS: Record<number, React.FC<{plan: Plan}>> = {};
 const KINDS: Record<number, Record<string, Kind>> = {1: KIND, 2: KIND2, 3: KIND3, 4: KIND4, 5: KIND5, 6: KIND6, 7: KIND7L, 8: KIND8L, 9: KIND9, 10: KIND10, 11: KIND11, 12: KIND12, 13: KIND13, 14: KIND14};
 
 export const VoiceReel: React.FC<{day: number; variant?: string}> = ({day, variant = ''}) => {
-  const P = PLANS[pid(day, variant)]; const SC = SCENES[day]; const KD = KINDS[day]; const total = voiceFrames(day, variant); const nn = String(day).padStart(2, '0');
+  const P = PLANS[pid(day, variant)]; setSpeed((P as any).speed ?? 1); const SC = SCENES[day]; const KD = KINDS[day]; const total = voiceFrames(day, variant); const nn = String(day).padStart(2, '0');
   const mix = `audio/voice/day-${nn}${variant}-mix.wav`; const WD = WORLDS[day];
   const scenes = P.scenes.map((sc) => {
     const [k, a, b] = sc; const t0 = (sc as any)[3] ?? a;   // t0 = بداية المشهد بزمن الصوت الأصلي (للنسخة القصيرة)
@@ -434,7 +442,7 @@ export const VoiceReel: React.FC<{day: number; variant?: string}> = ({day, varia
   return (
     <AbsoluteFill style={{background: '#000', fontFamily: 'Cairo'}}>
       {(P as any).captionStyle === 'signal' ? <SignalBG /> : null}
-      {P.pro ? <ProFx plan={P}>{WD ? <WD plan={P} /> : null}{scenes}{(P as any).captionStyle === 'story' ? null : <BassGlow src={mix} />}</ProFx> : <>{WD ? <WD plan={P} /> : null}{scenes}</>}
+      {(P as any).captionStyle === 'signal' ? <SigPunch plan={P}>{scenes}</SigPunch> : P.pro ? <ProFx plan={P}>{WD ? <WD plan={P} /> : null}{scenes}{(P as any).captionStyle === 'story' ? null : <BassGlow src={mix} />}</ProFx> : <>{WD ? <WD plan={P} /> : null}{scenes}</>}
       <Captions plan={P} kinds={KD} />
       {(P as any).follow ? <Sequence from={Math.round(((P as any).follow[0] + P.off) * FPS)} durationInFrames={Math.round(((P as any).follow[1] + 1) * FPS)}>
         <FollowCard at={0} hold={Math.round((P as any).follow[1] * FPS)} top={290} /></Sequence> : null}

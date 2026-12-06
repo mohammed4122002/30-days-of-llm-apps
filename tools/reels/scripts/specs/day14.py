@@ -1,5 +1,6 @@
 DAY = 14
 SRC = 'day14'
+SPEED = 1.15
 FIX = {0: 'النموذج', 3: 'دايمًا', 4: 'الأحسن…', 6: 'الدليل.', 7: 'أنا', 10: 'سعادة،', 14: 'اصطناعي،', 15: 'وهاي', 23: 'اصطناعي', 25: 'الصفر،', 29: 'عشر.',
        33: 'الامتحان:', 35: 'أسئلة،', 37: 'الحَكَم.', 38: 'النتيجة؟', 42: 'للاثنين…', 43: 'تعادل!', 45: 'استنى…', 48: 'الوقت.', 51: 'بـ', 53: 'ثانية…', 55: '290!',
        57: 'أبطأ', 58: 'بـ', 61: 'تقريبًا.', 62: 'بتطبيق', 63: 'حقيقي،', 67: 'ويروح.', 68: 'والطريقة؟', 70: 'خطوات:', 72: 'ثابت،', 73: 'حَكَم،', 74: 'و', 76: '«قارن»',
@@ -9,7 +10,8 @@ FIX = {0: 'النموذج', 3: 'دايمًا', 4: 'الأحسن…', 6: 'الد�
 ADD = [('بـ', 54.25, 54.45), ('LangSmith.', 54.45, 54.95)]
 SCENES = [('hook', 0), ('intro', 6.7), ('exam', 18.1), ('score', 22.9), ('latency', 28.0), ('race', 32.4), ('users', 41.7), ('steps', 46.5), ('use', 55.0),
           ('save', 63.4), ('cta', 80.8), ('signature', 87.1)]
-EXTRA = {'captionStyle': 'signal', 'pro': False, 'nocap': ['signature'], 'hud': ['30 DAYS · LLM APPS', 'DAY 14 · LANGSMITH'],
+EXTRA = {'captionStyle': 'signal', 'pro': False, 'sound': 'hype',
+         'hits': [2.72, 4.18, 9.0, 17.1, 22.46, 24.57, 26.98, 30.39, 34.24, 36.98, 38.86, 44.9, 49.6, 50.95, 53.28, 60.45, 66.61, 71.44, 75.02, 82.42, 87.68], 'nocap': ['signature'], 'hud': ['30 DAYS · LLM APPS', 'DAY 14 · LANGSMITH'],
          'kickers': {'hook': 'MODELS · THE TRUTH', 'intro': 'SERIES · DAY 14/30', 'exam': 'SAME TEST · SAME JUDGE', 'score': 'SCORE · DRAW', 'latency': 'LATENCY · LOOK CLOSER',
                      'race': 'SPEED · 5.7× SLOWER', 'users': 'REAL USERS · REAL COST', 'steps': 'HOW · 3 STEPS', 'use': 'USE CASE · REAL LIFE', 'save': 'SAVE THIS · CHEAT SHEET',
                      'cta': 'COMMENT · GET THE CODE'},

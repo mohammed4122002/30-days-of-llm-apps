@@ -4,6 +4,7 @@ import {AbsoluteFill, Easing, interpolate, random, useCurrentFrame} from 'remoti
 import {GOLD, GOLD_LT, INK, goldText} from './brand';
 import {clamp, sp} from './EnergyReel';
 import {FPS, ltr} from './voiceKit';
+import {SPEED} from './signalKit';
 
 // ════════════════════════════════════════════════════════════════════
 //  عدّة القصص (لايت مود): شخصيات مرسومة بهيكل عظمي (IK للإيدين)، وجوه
@@ -19,7 +20,7 @@ export const RED = '#E4572E';
 export const TEAL = '#2A9D8F';
 export const SKY = '#BFE3F2';
 export const SKINS = ['#F3C9A5', '#E2AC82', '#C98D62', '#94603F'];
-export const F = (s: number) => s * FPS;
+export const F = (s: number) => (s * FPS) / SPEED;   // أزمنة المشاهد بثواني التسجيل الأصلي (بتتعدّل مع تسريع الصوت)
 export const ease = Easing.bezier(0.45, 0, 0.2, 1);
 export const lerp = (f: number, a: number, b: number, from = 0, to = 1, e = ease) => interpolate(f, [a, b], [from, to], {...clamp, easing: e});
 export const spr = (f: number, at: number, d = 13, s = 170) => sp(f - at, d, s);   // at بالإطارات

@@ -59,6 +59,11 @@ const BG: Record<string, React.FC<{n: number}>> = {
   trace: () => <><AbsoluteFill style={{background: '#06090d'}} /><AbsoluteFill style={{backgroundImage: 'repeating-linear-gradient(0deg, rgba(142,197,240,.04) 0 2px, transparent 2px 6px)'}} />
     <Abs s={{top: 170, bottom: 120, left: 52, width: 4, background: `linear-gradient(${GOLD_LT},rgba(232,192,102,.1))`}} />
     {[0, 1, 2, 3, 4, 5].map((i) => <Abs key={i} s={{left: 40, top: 220 + i * 190, width: 28, height: 28, borderRadius: '50%', background: '#06090d', border: `5px solid ${i % 2 ? SKY : GOLD_LT}`}} />)}</>,
+  graded: () => <><AbsoluteFill style={{background: '#fefcf6'}} /><AbsoluteFill style={{backgroundImage: 'repeating-linear-gradient(0deg, transparent 0 62px, rgba(44,106,168,.16) 62px 65px)'}} />
+    <Abs s={{top: 0, bottom: 0, right: 104, width: 4, background: '#d9534f', opacity: 0.75}} /><Abs s={{top: 0, bottom: 0, right: 116, width: 2, background: '#d9534f', opacity: 0.45}} />
+    <Abs s={{bottom: 96, left: 40, width: 170, height: 130, borderRadius: '50%', border: '7px solid #d9534f', transform: 'rotate(-10deg)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'Cairo', fontWeight: 800, fontSize: 58, color: '#d9534f', opacity: 0.4, direction: 'ltr', unicodeBidi: 'isolate'}}>4/8</Abs>
+    <Abs s={{top: 300, left: 70, fontFamily: 'Cairo', fontWeight: 800, fontSize: 70, color: '#2f8f4e', opacity: 0.35, transform: 'rotate(-8deg)'}}>✓</Abs>
+    <Abs s={{top: 420, left: 120, fontFamily: 'Cairo', fontWeight: 800, fontSize: 60, color: '#d9534f', opacity: 0.35, transform: 'rotate(10deg)'}}>✗</Abs></>,
   exam: () => <><AbsoluteFill style={{background: '#fdfcf8'}} /><AbsoluteFill style={{backgroundImage: 'repeating-linear-gradient(0deg, transparent 0 62px, rgba(44,106,168,.18) 62px 65px)'}} />
     <Abs s={{top: 0, bottom: 0, right: 110, width: 4, background: GOLD}} />
     <Abs s={{bottom: 150, left: 60, width: 190, height: 190, borderRadius: '50%', border: `8px solid ${GOLD}`, transform: 'rotate(-12deg)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'Cairo', fontWeight: 800, fontSize: 90, color: GOLD, opacity: 0.55, ...ltr}}>A+</Abs></>,
@@ -143,7 +148,7 @@ const T: Record<number, Theme> = {
   10: {name: 'library', dark: false, Bg: BG.library, cover: 'stack', steps: 'track', res: 'card', hl: 'underline', kicker: 'label'},
   11: {name: 'trace', dark: true, Bg: BG.trace, cover: 'split', steps: 'ladder', res: 'term', hl: 'box', kicker: 'mono'},
   12: {name: 'exam', dark: false, Bg: BG.exam, cover: 'badge', steps: 'grid', res: 'receipt', hl: 'circle', kicker: 'stamp'},
-  13: {name: 'pitch', dark: true, Bg: BG.pitch, cover: 'poster', steps: 'chips', res: 'card', hl: 'gold', kicker: 'pill'},
+  13: {name: 'graded', dark: false, Bg: BG.graded, cover: 'badge', steps: 'ladder', res: 'receipt', hl: 'circle', kicker: 'stamp'},
   14: {name: 'fight', dark: false, Bg: BG.fight, cover: 'poster', steps: 'ladder', res: 'term', hl: 'box', kicker: 'stamp'},
   15: {name: 'cockpit', dark: true, Bg: BG.cockpit, cover: 'badge', steps: 'grid', res: 'term', hl: 'underline', kicker: 'label'},
   16: {name: 'blueprint', dark: true, Bg: BG.blueprint, cover: 'split', steps: 'track', res: 'card', hl: 'marker', kicker: 'mono', accent: '#fff'},
@@ -335,7 +340,7 @@ const SSteps: React.FC<{t: Theme; d: CarDay}> = ({t, d}) => {
 };
 
 const CodeBox: React.FC<{t: Theme; d: CarDay}> = ({t, d}) => {
-  const light = !t.dark && (t.res === 'receipt' || t.name === 'exam' || t.name === 'newsprint');
+  const light = !t.dark && (t.res === 'receipt' || t.name === 'exam' || t.name === 'graded' || t.name === 'newsprint');
   return <div style={{borderRadius: 28, overflow: 'hidden', border: `4px solid ${light ? INK : GOLD_LT}`, background: light ? '#fffdf5' : '#0b0b0c', boxShadow: t.dark ? '0 0 60px rgba(232,192,102,.18)' : `12px 12px 0 ${GOLD_LT}`}}>
     <div style={{display: 'flex', alignItems: 'center', gap: 12, padding: '14px 24px', background: light ? '#efe6cc' : GG, direction: 'ltr'}}>
       {[0, 1, 2].map((i) => <div key={i} style={{width: 18, height: 18, borderRadius: '50%', background: INK, opacity: 0.8}} />)}

@@ -39,6 +39,12 @@ export const Root: React.FC = () => (
     <Still id="Cover10" component={ReelCover} defaultProps={{day: 10}} width={W} height={H} />
     <Still id="Cover11" component={ReelCover} defaultProps={{day: 11}} width={W} height={H} />
     <Still id="Cover13" component={ReelCover} defaultProps={{day: 13}} width={W} height={H} />
+    <Still id="Cover16" component={ReelCover} defaultProps={{day: 16}} width={W} height={H} />
+    <Still id="Cover17" component={ReelCover} defaultProps={{day: 17}} width={W} height={H} />
+    <Still id="Cover18" component={ReelCover} defaultProps={{day: 18}} width={W} height={H} />
+    <Still id="Cover19" component={ReelCover} defaultProps={{day: 19}} width={W} height={H} />
+    <Still id="Cover20" component={ReelCover} defaultProps={{day: 20}} width={W} height={H} />
+    <Still id="Cover21" component={ReelCover} defaultProps={{day: 21}} width={W} height={H} />
     <Still id="Cover14" component={ReelCover} defaultProps={{day: 14}} width={W} height={H} />
     <Still id="Cover15" component={ReelCover} defaultProps={{day: 15}} width={W} height={H} />
     <Still id="Cover12" component={ReelCover} defaultProps={{day: 12}} width={W} height={H} />
@@ -62,6 +68,12 @@ export const Root: React.FC = () => (
     <Composition id="Voice12" component={VoiceReel} defaultProps={{day: 12}} durationInFrames={voiceFrames(12)} fps={30} width={W} height={H} />
     <Composition id="Voice13" component={VoiceReel} defaultProps={{day: 13}} durationInFrames={voiceFrames(13)} fps={30} width={W} height={H} />
     <Composition id="Voice13Short" component={VoiceReel} defaultProps={{day: 13, variant: 's'}} durationInFrames={voiceFrames(13, 's')} fps={30} width={W} height={H} />
+    <Composition id="Voice16" component={VoiceReel} defaultProps={{day: 16}} durationInFrames={voiceFrames(16)} fps={30} width={W} height={H} />
+    <Composition id="Voice17" component={VoiceReel} defaultProps={{day: 17}} durationInFrames={voiceFrames(17)} fps={30} width={W} height={H} />
+    <Composition id="Voice18" component={VoiceReel} defaultProps={{day: 18}} durationInFrames={voiceFrames(18)} fps={30} width={W} height={H} />
+    <Composition id="Voice19" component={VoiceReel} defaultProps={{day: 19}} durationInFrames={voiceFrames(19)} fps={30} width={W} height={H} />
+    <Composition id="Voice20" component={VoiceReel} defaultProps={{day: 20}} durationInFrames={voiceFrames(20)} fps={30} width={W} height={H} />
+    <Composition id="Voice21" component={VoiceReel} defaultProps={{day: 21}} durationInFrames={voiceFrames(21)} fps={30} width={W} height={H} />
     <Composition id="Voice14" component={VoiceReel} defaultProps={{day: 14}} durationInFrames={voiceFrames(14)} fps={30} width={W} height={H} />
     <Composition id="Voice15" component={VoiceReel} defaultProps={{day: 15}} durationInFrames={voiceFrames(15)} fps={30} width={W} height={H} />
     <Composition id="Voice08Short" component={VoiceReel} defaultProps={{day: 8, variant: 's'}} durationInFrames={voiceFrames(8, 's')} fps={30} width={W} height={H} />

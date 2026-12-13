@@ -54,7 +54,7 @@ body{width:1080px;height:1440px;overflow:hidden;font-family:CL,C;direction:rtl}
 .art{position:absolute;z-index:2;object-fit:contain}
 .dark .art{mix-blend-mode:screen}
 .light .art{mix-blend-mode:multiply}
-.ft{position:absolute;bottom:52px;right:64px;left:64px;display:flex;justify-content:space-between;align-items:center;font:500 24px M;direction:ltr;opacity:.75;z-index:5}
+.ft{position:absolute;bottom:40px;right:64px;left:64px;display:flex;justify-content:space-between;align-items:center;font:500 24px M;direction:ltr;opacity:.75;z-index:5}
 .ft .sw{font:700 26px CL,C;direction:rtl;display:flex;gap:10px;align-items:center}
 .pill{display:inline-flex;align-items:center;gap:14px;font:700 32px CL,C;padding:16px 34px;border-radius:60px;border:2.5px solid var(--g3)}
 .pill.solid{background:linear-gradient(120deg,var(--g1),var(--g2) 45%,var(--g3));color:var(--ink);border:0}
@@ -82,10 +82,46 @@ body{width:1080px;height:1440px;overflow:hidden;font-family:CL,C;direction:rtl}
 .rule .tx{font:900 38px/1.4 CL,C}
 .rule .tx small{display:block;font:400 28px/1.45 CL,C;opacity:.7;margin-top:4px}
 .use{display:flex;flex-direction:column;align-items:center;gap:14px;padding:34px 20px;text-align:center}
+.spot{position:absolute;inset:0;pointer-events:none;z-index:1;background:
+ radial-gradient(520px 900px at 50% -8%,rgba(255,214,140,.20),transparent 70%),
+ conic-gradient(from 180deg at 50% -6%,transparent 165deg,rgba(255,220,150,.07) 175deg,rgba(255,220,150,.11) 180deg,rgba(255,220,150,.07) 185deg,transparent 195deg)}
+.light .spot{background:radial-gradient(600px 800px at 50% 0%,rgba(255,255,255,.8),transparent 70%)}
+.bk{position:absolute;border-radius:50%;background:radial-gradient(circle,#FFE6A8,rgba(232,192,102,0) 70%);pointer-events:none}
+.swoosh{position:absolute;left:0;top:0;z-index:3;pointer-events:none}
+.wrap{position:absolute;z-index:2}
+.wrap img{display:block;width:100%}
+.dark .wrap{mix-blend-mode:screen}
+.light .wrap{mix-blend-mode:multiply}
+.wrap .rf{position:absolute;left:0;transform:scaleY(-1);opacity:.28;-webkit-mask-image:linear-gradient(to top,rgba(0,0,0,.9),transparent 30%)}
+.o3{position:absolute;z-index:6;filter:drop-shadow(0 40px 50px rgba(0,0,0,.55)) drop-shadow(0 0 60px rgba(232,170,60,.25))}
+.light .o3{filter:drop-shadow(0 45px 40px rgba(90,60,10,.30))}
+.tag{position:absolute;z-index:7;font:900 30px CL,C;background:#0E0E10;color:#F4EFE6;padding:14px 26px;border-radius:18px;box-shadow:0 20px 40px rgba(0,0,0,.3);white-space:nowrap}
+.tag:after{content:'';position:absolute;width:22px;height:22px;background:#0E0E10;transform:rotate(45deg)}
+.tag.r:after{right:-10px;top:calc(50% - 11px)}.tag.l:after{left:-10px;top:calc(50% - 11px)}
 .use .tx{font:900 38px CL,C}.use small{font:400 26px/1.4 CL,C;opacity:.72}
 `;
 
 const GRAD = `<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF1C4"/><stop offset=".4" stop-color="#E8C066"/><stop offset=".75" stop-color="#C9A24B"/><stop offset="1" stop-color="#8F6A1F"/></linearGradient></defs></svg>`;
+
+// صورة مع انعكاس أرضي: b = مكان قاعدة الجسم كنسبة من ارتفاع الصورة
+const A = (f, x, y, w, b = .9, ar = .5625) => { const h = w * ar, src = img(f);
+  return `<div class="wrap" style="left:${x}px;top:${y}px;width:${w}px"><img src="${src}"><img class="rf" src="${src}" style="top:${h * (2 * b - 1)}px"></div>`; };
+// مجسّم 3D شفاف
+const O = (f, x, y, w, rot = 0) => `<img class="o3" src="${img(f)}" style="left:${x}px;top:${y}px;width:${w}px;transform:rotate(${rot}deg)">`;
+// غبار ذهبي ثابت لكل شريحة
+function dust(i) { let r = 9301 * (i + 7), o = ''; const R = () => (r = (r * 16807) % 2147483647) / 2147483647;
+  for (let k = 0; k < 14; k++) { const z = R(), sz = 6 + z * 26, blur = z > .75 ? 6 : 0;
+    o += `<div class="bk" style="left:${R() * 1080}px;top:${130 + R() * 1180}px;width:${sz}px;height:${sz}px;opacity:${.25 + R() * .5};filter:blur(${blur}px);z-index:${z > .75 ? 8 : 1}"></div>`; }
+  return o; }
+// خط ذهبي متصل بيعبر كل الشرائح (بيشد المشاهد يسحب)
+function swoosh(i, n, theme) { let d = 'M -200 1330'; const W = n * 1080 + 400;
+  for (let x = -200, k = 0; x < W; x += 540, k++) d += ` C ${x + 180} ${k % 2 ? 1250 : 1370}, ${x + 360} ${k % 2 ? 1370 : 1250}, ${x + 540} 1310`;
+  const c = theme === 'dark' ? ['#FFF1C4', '#E8C066', '#8F6A1F'] : ['#C99A3A', '#8F6A1F', '#5c4310'];
+  return `<svg class="swoosh" width="1080" height="1440" viewBox="${i * 1080} 0 1080 1440"><defs><linearGradient id="sw${i}" x1="0" x2="${n * 1080}" gradientUnits="userSpaceOnUse">
+   <stop offset="0" stop-color="${c[2]}"/><stop offset=".5" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient>
+   <filter id="gl${i}"><feGaussianBlur stdDeviation="7"/></filter></defs>
+   <path d="${d}" fill="none" stroke="url(#sw${i})" stroke-width="10" opacity=".55" filter="url(#gl${i})"/>
+   <path d="${d}" fill="none" stroke="url(#sw${i})" stroke-width="3.5" stroke-linecap="round"/></svg>`; }
 
 function frame(s, i, n) {
   const sub = data.subtitle;
@@ -93,7 +129,7 @@ function frame(s, i, n) {
   ${s.out ? `<div class="out" style="top:${s.outTop ?? 560}px">${s.out}</div>` : ''}
   <div class="hd"><div class="me"><img src="${AVATAR}"><div>محمد أبو سعادة<small>${sub}</small></div></div>
    <div class="pg">${String(i + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}</div></div>
-  ${s.html(img, icon)}
+  ${s.theme === 'dark' ? '<div class="spot"></div>' : '<div class="spot"></div>'}${dust(i)}${s.html({img, icon, A, O})}${swoosh(i, n, s.theme)}
   <div class="ft"><span>@eng_mohammed_saada</span><span class="sw">${i < n - 1 ? 'اسحب ←' : 'من غزة… للعالم'}</span></div>
   <div class="grain"></div></div>`;
 }

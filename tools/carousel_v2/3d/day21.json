@@ -1,0 +1,9 @@
+{
+ "four":   {"items":[{"text":"4","s":6,"d":2}], "rot":[0.12,-0.5,0.05]},
+ "pct99":  {"items":[{"text":"99%","s":4,"d":1.4}], "rot":[0.14,-0.38,0.03], "pad":1.15},
+ "three":  {"items":[{"text":"3","s":6,"d":2}], "rot":[0.1,0.45,-0.04]},
+ "store":  {"items":[{"svg":"/icons/storefront.svg","d":40}], "rot":[0.25,-0.45,0.02], "bt":8, "bs":5},
+ "food":   {"items":[{"svg":"/icons/fork-knife.svg","d":40}], "rot":[0.25,-0.45,0.02], "bt":8, "bs":5},
+ "clinic": {"items":[{"svg":"/icons/first-aid-kit.svg","d":40}], "rot":[0.25,-0.45,0.02], "bt":8, "bs":5},
+ "chat":   {"items":[{"svg":"/icons/chat-circle-dots.svg","d":50}], "rot":[0.2,-0.5,0.05], "bt":10, "bs":6}
+}

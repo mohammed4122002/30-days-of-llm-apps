@@ -446,7 +446,7 @@ export const VoiceReel: React.FC<{day: number; variant?: string}> = ({day, varia
     const from = Math.round((a + P.off) * FPS) + (k === 'hook' ? -Math.round(P.off * FPS) : 0); const to = Math.round((b + P.off) * FPS);
     const Sc = SC[k]; const kind = KD[k];
     return <Sequence key={k} name={k} from={from} durationInFrames={to - from}>
-      {kind === 'map' || kind === 'paper' ? null : <BG kind={kind} />}{kind === 'dark' ? <Streaks dark /> : null}
+      {kind === 'map' || kind === 'paper' || kind === 'cine' ? null : <BG kind={kind} />}{kind === 'dark' ? <Streaks dark /> : null}
       <Sc t0={k === 'hook' ? t0 - P.off : t0} />
       {kind === 'paper' && k !== 'hook' ? <PaperWipe /> : null}
       {k !== 'hook' && k !== 'outro' && kind !== 'map' && kind !== 'paper' ? <Flash frames={4} color={kind === 'dark' ? '#E8C066' : '#FFF6DA'} /> : null}

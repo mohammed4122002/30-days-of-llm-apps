@@ -449,7 +449,7 @@ export const VoiceReel: React.FC<{day: number; variant?: string}> = ({day, varia
       {kind === 'map' || kind === 'paper' || kind === 'cine' ? null : <BG kind={kind} />}{kind === 'dark' ? <Streaks dark /> : null}
       <Sc t0={k === 'hook' ? t0 - P.off : t0} />
       {kind === 'paper' && k !== 'hook' ? <PaperWipe /> : null}
-      {k !== 'hook' && k !== 'outro' && kind !== 'map' && kind !== 'paper' ? <Flash frames={4} color={kind === 'dark' ? '#E8C066' : '#FFF6DA'} /> : null}
+      {k !== 'hook' && k !== 'outro' && kind !== 'map' && kind !== 'paper' && kind !== 'cine' ? <Flash frames={4} color={kind === 'dark' ? '#E8C066' : '#FFF6DA'} /> : null}
       {['four', 'hf', 'golden', 'warn', 'one', 'pipe'].includes(k) ? <Shock y="40%" color={kind === 'gold' ? INK : GOLD_LT} /> : null}
     </Sequence>;
   });

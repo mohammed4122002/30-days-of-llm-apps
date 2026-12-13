@@ -73,7 +73,7 @@ body{width:1080px;height:1440px;overflow:hidden;font-family:L,C;direction:rtl}
 .pill3.hot .n{color:var(--ink)}
 
 .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;filter:contrast(1.08) saturate(1.1)}
-.shadeT{position:absolute;left:0;right:0;top:0;height:640px;background:linear-gradient(#070707 8%,rgba(7,7,7,.75) 45%,transparent);z-index:1}
+.shadeT{position:absolute;left:0;right:0;top:0;height:700px;background:linear-gradient(#070707 12%,rgba(7,7,7,.8) 50%,transparent);z-index:1}
 .shadeB{position:absolute;left:0;right:0;bottom:0;height:360px;background:linear-gradient(transparent,rgba(7,7,7,.85) 60%,#070707);z-index:1}
 .vig{position:absolute;inset:0;z-index:1;background:radial-gradient(120% 90% at 50% 55%,transparent 55%,rgba(0,0,0,.6))}
 .hdc{position:absolute;top:56px;left:0;right:0;display:flex;justify-content:center;z-index:20}
@@ -85,17 +85,25 @@ body{width:1080px;height:1440px;overflow:hidden;font-family:L,C;direction:rtl}
 .sb{position:absolute;left:80px;right:80px;text-align:center;z-index:10;font:700 38px/1.5 L,C;color:#F3EBDD;text-shadow:0 4px 20px rgba(0,0,0,.9)}
 .sb b{color:var(--g2)}
 .pg{font:800 24px M;color:var(--g2);direction:ltr}
+
+.wm{display:flex;align-items:center;gap:16px;padding:10px 26px 10px 12px;border-radius:60px;background:rgba(10,10,11,.55);border:1.5px solid rgba(242,196,90,.45);
+ backdrop-filter:blur(14px);box-shadow:0 10px 40px rgba(0,0,0,.5),0 0 30px rgba(242,196,90,.15)}
+.wm img{width:72px;height:72px;border-radius:50%;object-fit:cover;object-position:50% 25%;border:2.5px solid #F2C45A;box-shadow:0 0 18px rgba(242,196,90,.5)}
+.wm b{display:block;font:900 29px/1.2 C;color:#fff}
+.wm span{display:block;font:700 19px/1.3 M;color:#F2C45A;letter-spacing:1.5px;direction:ltr;text-align:right}
+.grain{position:absolute;inset:0;z-index:30;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
+.frm{position:absolute;inset:26px;z-index:25;pointer-events:none;border:1.5px solid rgba(242,196,90,.22);border-radius:34px}
 `;
 const GRAD = `<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF1C4"/><stop offset=".45" stop-color="#F2C45A"/><stop offset="1" stop-color="#8F6A1F"/></linearGradient></defs></svg>`;
 
 function frame(s, i, n) {
   return `<div class="s">${GRAD}
   <img class="bg" src="${img(s.bg)}" style="${s.bgStyle || ''}"><div class="vig"></div><div class="shadeT"></div><div class="shadeB"></div>
-  <div class="hdc"><div class="brand"><i>AI</i>محمد أبو سعادة</div></div>
+  <div class="hdc"><div class="wm"><img src="${img('brand/avatar.jpg')}"><div><b>محمد أبو سعادة</b><span>AI AGENT ENGINEER</span></div></div></div>
   ${s.html({img, icon})}
   <div class="ft"><span class="h">@eng_mohammed_saada</span>
    <span class="pg">${String(i + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}</span>
-   ${i < n - 1 ? `<span class="nx">اسحب ←</span>` : `<span class="nx">من غزة… للعالم</span>`}</div></div>`;
+   ${i < n - 1 ? `<span class="nx">اسحب ←</span>` : `<span class="nx">من غزة… للعالم</span>`}</div><div class="frm"></div><div class="grain"></div></div>`;
 }
 
 (async () => {

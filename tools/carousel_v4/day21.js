@@ -8,21 +8,21 @@ const rule = (y, n, t, s, hot) => `<div class="pill3${hot ? ' hot' : ''}" style=
 module.exports = {
   slides: [
     { bg: 'hook.jpg', html: () => `
-      <div class="ttl" style="top:150px">زبونك زعلان؟<br><span class="bx">وإنت ما بتعرف!</span></div>
+      <div class="ttl" style="top:185px">زبونك زعلان؟<br><span class="bx">وإنت ما بتعرف!</span></div>
       <div class="sb" style="top:1180px">الـAI بيقلّك مين زعلان… بـ<b>4 أسطر كود</b></div>` },
 
     { bg: 'pile.jpg', html: () => `
-      <div class="ttl" style="top:150px">1,000 تعليق<br><span class="g">مين بيقرأهم؟</span></div>
+      <div class="ttl" style="top:185px">1,000 تعليق<br><span class="g">مين بيقرأهم؟</span></div>
       <div class="sb" style="top:1180px">ولا حدا… والزبون الزعلان <b>بيروح لمنافسك بصمت</b></div>` },
 
     { bg: 'brain.jpg', html: () => `
-      <div class="ttl" style="top:150px">الحل؟<br><span class="bx">AI بيفهم عربي</span></div>
+      <div class="ttl" style="top:185px">الحل؟<br><span class="bx">AI بيفهم عربي</span></div>
       ${chip('right', 50, 880, '🤗', 'rgba(242,196,90,.25)', 'Hugging Face', 'نموذج جاهز', 4)}
       ${chip('left', 50, 1000, '🧠', 'rgba(242,196,90,.25)', 'CAMeLBERT', 'بيفهم اللهجات', -4)}
       <div class="sb" style="top:1190px"><b>مجاني</b> · بدون تدريب · بدون داتا</div>` },
 
     { bg: 'laptop.jpg', html: () => `
-      <div class="ttl" style="top:150px">كل الشغل<br><span class="bx">4 أسطر بس</span></div>
+      <div class="ttl" style="top:185px">كل الشغل<br><span class="bx">4 أسطر بس</span></div>
       <div class="code" style="top:820px;left:60px;right:60px;font-size:25px"><span class="k">from</span> transformers <span class="k">import</span> pipeline
 
 clf = pipeline(<span class="st">"text-classification"</span>,
@@ -32,25 +32,25 @@ clf(<span class="st">"<bdi dir=rtl>الخدمة ممتازة</bdi>"</span>)  <sp
       <div class="sb" style="top:1180px">انسخ… شغّل… <b>وخلص</b></div>` },
 
     { bg: 'phone.jpg', html: () => `
-      <div class="ttl" style="top:150px">النتيجة؟<br><span class="g">بثانية وحدة</span></div>
+      <div class="ttl" style="top:185px">النتيجة؟<br><span class="g">بثانية وحدة</span></div>
       ${chip('right', 40, 600, '🙂', 'rgba(166,217,143,.3)', 'إيجابي · 99%', '«الخدمة ممتازة وسريعة»', 4)}
       ${chip('left', 40, 820, '😠', 'rgba(238,122,98,.3)', 'سلبي · 96%', '«تجربة سيئة جدًا»', -4)}
       ${chip('right', 50, 1050, '😐', 'rgba(185,178,165,.3)', 'محايد · 79%', '«وصل الطلب أمس»', 3)}` },
 
     { bg: 'bubbles.jpg', html: ({icon}) => `
-      <div class="ttl" style="top:150px">وين <span class="g">بتفيدك؟</span></div>
+      <div class="ttl" style="top:185px">وين <span class="g">بتفيدك؟</span></div>
       ${card(60, 'storefront', 'متجر', 'أي منتج بيزعّل الزباين؟', icon, true)}
       ${card(390, 'fork-knife', 'مطعم', 'رد قبل تقييم ⭐1', icon)}
       ${card(720, 'first-aid-kit', 'عيادة', 'رضا المرضى أسبوعيًا', icon)}` },
 
-    { bg: 'brain2.jpg', html: () => `
-      <div class="ttl" style="top:150px">احفظ<br><span class="bx">3 قواعد</span></div>
+    { bg: 'brain3.jpg', html: () => `
+      <div class="ttl" style="top:185px">احفظ<br><span class="bx">3 قواعد</span></div>
       ${rule(700, '01', 'نموذج بيعرف لهجتك', 'CAMeLBERT-da متدرّب على اللهجات', true)}
       ${rule(880, '02', '«المحايد» أصعب حالة', 'ثقته 79% بس… راجعه بإيدك')}
       ${rule(1060, '03', 'ابدأ بالجاهز', 'درّب نموذجك بس لما الجاهز يفشل')}` },
 
-    { bg: 'me.jpg', bgStyle: 'transform:translateY(300px)', html: () => `
-      <div class="ttl" style="top:150px">بدك الكود؟<br><span class="bx">اكتب «تصنيف»</span></div>
+    { bg: 'brain2.jpg', html: () => `
+      <div class="ttl" style="top:185px">بدك الكود؟<br><span class="bx">اكتب «تصنيف»</span></div>
       ${chip('right', 40, 760, '📩', 'rgba(242,196,90,.25)', 'بوصلك عالخاص', 'الكود كامل', 4)}
       ${chip('left', 40, 1010, '➕', 'rgba(242,196,90,.25)', 'تابعني', 'بكرة: نبني Dataset', -4)}` },
   ],

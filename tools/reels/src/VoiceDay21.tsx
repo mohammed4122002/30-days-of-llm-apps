@@ -13,25 +13,25 @@ import {At, Burst, F, Pop, lerp, spr} from './storyKit';
 export const KIND21: Record<string, Kind> = {hook: 'cine', intro: 'cine', hf: 'cine', pos: 'cine', neg: 'cine', neu: 'cine', scale: 'cine',
   use: 'cine', save: 'cine', cta: 'cine', signature: 'cine', outro: 'dark'} as any;
 
-const G1 = '#FFF1C4', G2 = '#F2C45A', G3 = '#C9A24B';
-const C = {pos: '#4ADE80', neg: '#FF5A4E', neu: '#C9C2B4'};
-const goldTxt: React.CSSProperties = {background: `linear-gradient(100deg,${G1},${G2} 45%,${G3} 85%)`, WebkitBackgroundClip: 'text', color: 'transparent', filter: 'drop-shadow(0 0 28px rgba(242,196,90,.45)) drop-shadow(0 8px 24px rgba(0,0,0,.8))'};
-const sh = '0 8px 30px rgba(0,0,0,.85), 0 0 2px #000';
+export const G1 = '#FFF1C4', G2 = '#F2C45A', G3 = '#C9A24B';
+export const C = {pos: '#4ADE80', neg: '#FF5A4E', neu: '#C9C2B4'};
+export const goldTxt: React.CSSProperties = {background: `linear-gradient(100deg,${G1},${G2} 45%,${G3} 85%)`, WebkitBackgroundClip: 'text', color: 'transparent', filter: 'drop-shadow(0 0 28px rgba(242,196,90,.45)) drop-shadow(0 8px 24px rgba(0,0,0,.8))'};
+export const sh = '0 8px 30px rgba(0,0,0,.85), 0 0 2px #000';
 
 // ── الخلفية السينمائية: صورة كاملة + زووم بطيء + تظليل + غبار ذهبي + شعاع ضوء ──
-const CineBG: React.FC<{src: string; z?: [number, number]; x?: [number, number]; y?: [number, number]; dur?: number; flip?: boolean; blur?: number; dim?: number}> = ({src, z = [1.1, 1.0], x = [0, 0], y = [0, 0], dur = 8, flip, blur = 0, dim = 0}) => {
+export const CineBG: React.FC<{src: string; z?: [number, number]; x?: [number, number]; y?: [number, number]; dur?: number; flip?: boolean; blur?: number; dim?: number}> = ({src, z = [1.1, 1.0], x = [0, 0], y = [0, 0], dur = 8, flip, blur = 0, dim = 0}) => {
   const f = useCurrentFrame(); const k = Math.min(1, f / (dur * 30)); const e = Easing.out(Easing.quad)(k);
   const s = z[0] + (z[1] - z[0]) * e;
   const fin = Math.min(1, f / 10);
   return <AbsoluteFill style={{overflow: 'hidden', background: '#050505'}}>
-    <Img src={staticFile(`cine21/${src}`)} style={{position: 'absolute', left: -180, top: 0, width: 1440, height: 1920, objectFit: 'cover',
+    <Img src={staticFile(src.includes('/') ? src : `cine21/${src}`)} style={{position: 'absolute', left: -180, top: 0, width: 1440, height: 1920, objectFit: 'cover',
       transform: `translate(${x[0] + (x[1] - x[0]) * e}px,${y[0] + (y[1] - y[0]) * e}px) scale(${s}) ${flip ? 'scaleX(-1)' : ''}`, opacity: fin, filter: `brightness(${1.14 - dim}) saturate(.88) contrast(.96) ${blur ? `blur(${blur}px)` : ''}`}} />
     <AbsoluteFill style={{background: 'radial-gradient(130% 90% at 50% 50%,transparent 60%,rgba(0,0,0,.35))'}} />
     <AbsoluteFill style={{background: 'linear-gradient(180deg,rgba(5,5,5,.55) 0%,transparent 16%,transparent 66%,rgba(5,5,5,.55) 82%,rgba(5,5,5,.8) 100%)'}} />
     <Dust />
   </AbsoluteFill>;
 };
-const Dust: React.FC<{n?: number}> = ({n = 16}) => {
+export const Dust: React.FC<{n?: number}> = ({n = 16}) => {
   const f = useCurrentFrame();
   return <AbsoluteFill style={{pointerEvents: 'none', mixBlendMode: 'screen'}}>
     {Array.from({length: n}).map((_, i) => {
@@ -44,28 +44,28 @@ const Dust: React.FC<{n?: number}> = ({n = 16}) => {
   </AbsoluteFill>;
 };
 // شعاع ذهبي بيمسح الشاشة (عند الضربات)
-const Sweep: React.FC<{at: number}> = ({at}) => {
+export const Sweep: React.FC<{at: number}> = ({at}) => {
   const f = useCurrentFrame(); const p = lerp(f, F(at), F(at) + 16, -0.3, 1.3); if (p <= -0.29 || p >= 1.29) return null;
   return <AbsoluteFill style={{pointerEvents: 'none', mixBlendMode: 'screen', background: `linear-gradient(105deg,transparent ${p * 100 - 18}%,rgba(255,225,150,.55) ${p * 100}%,transparent ${p * 100 + 18}%)`}} />;
 };
 // وميض + اهتزاز
-const Hit: React.FC<{at: number; c?: string}> = ({at, c = 'rgba(255,236,190,.55)'}) => {
+export const Hit: React.FC<{at: number; c?: string}> = ({at, c = 'rgba(255,236,190,.55)'}) => {
   const f = useCurrentFrame(); const o = lerp(f, F(at), F(at) + 7, 1, 0); if (f < F(at) || o <= 0) return null;
   return <AbsoluteFill style={{pointerEvents: 'none', background: c, opacity: o * 0.8, mixBlendMode: 'screen'}} />;
 };
-const Shake: React.FC<{hits: number[]; children: React.ReactNode}> = ({hits, children}) => {
+export const Shake: React.FC<{hits: number[]; children: React.ReactNode}> = ({hits, children}) => {
   const f = useCurrentFrame(); let dx = 0, dy = 0;
   for (const h of hits) { const d = f - F(h); if (d >= 0 && d < 10) { const a = (1 - d / 10) * 14; dx += Math.sin(d * 2.7) * a; dy += Math.cos(d * 3.1) * a; } }
   return <AbsoluteFill style={{transform: `translate(${dx}px,${dy}px)`}}>{children}</AbsoluteFill>;
 };
 
 // زجاج غامق
-const GlassD: React.FC<{w?: number; pad?: string; children: React.ReactNode; glow?: string; r?: number; style?: React.CSSProperties}> = ({w, pad = '24px 32px', children, glow, r = 34, style}) => (
+export const GlassD: React.FC<{w?: number; pad?: string; children: React.ReactNode; glow?: string; r?: number; style?: React.CSSProperties}> = ({w, pad = '24px 32px', children, glow, r = 34, style}) => (
   <div style={{width: w, padding: pad, borderRadius: r, direction: 'rtl', background: 'linear-gradient(150deg,rgba(255,255,255,.14),rgba(255,255,255,.04))', backdropFilter: 'blur(22px)',
     border: `2px solid ${glow ?? 'rgba(255,230,170,.38)'}`, boxShadow: `0 30px 70px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.25)${glow ? `, 0 0 60px ${glow}66` : ''}`, color: '#fff', ...style}}>{children}</div>
 );
 // عنوان بيضرب: كبير، بيدخل من حجم أكبر مع تمويه
-const Slam: React.FC<{at: number; out?: number; size?: number; gold?: boolean; children: React.ReactNode}> = ({at, out = 9999, size = 120, gold, children}) => {
+export const Slam: React.FC<{at: number; out?: number; size?: number; gold?: boolean; children: React.ReactNode}> = ({at, out = 9999, size = 120, gold, children}) => {
   const f = useCurrentFrame(); const k = spr(f, F(at), 12, 260); const o = lerp(f, F(out), F(out) + 8);
   if (k < 0.01 || o >= 1) return null;
   return <div style={{fontFamily: 'Cairo', fontWeight: 900, fontSize: size, lineHeight: 1.15, textAlign: 'center', direction: 'rtl', whiteSpace: 'nowrap',
@@ -73,12 +73,12 @@ const Slam: React.FC<{at: number; out?: number; size?: number; gold?: boolean; c
     ...(gold ? goldTxt : {color: '#fff', textShadow: sh})}}>{children}</div>;
 };
 // صندوق ذهبي مايل (زي الكاروسيل)
-const GoldBox: React.FC<{at: number; size?: number; children: React.ReactNode; c?: string}> = ({at, size = 84, children, c}) => (
+export const GoldBox: React.FC<{at: number; size?: number; children: React.ReactNode; c?: string}> = ({at, size = 84, children, c}) => (
   <Pop at={at} from={0.2} rot={-8}><div style={{display: 'inline-block', fontFamily: 'Cairo', fontWeight: 900, fontSize: size, lineHeight: 1.25, padding: '4px 40px 16px', borderRadius: 26, direction: 'rtl', whiteSpace: 'nowrap',
     background: c ?? `linear-gradient(120deg,#FFE9AE,${G2} 50%,${G3})`, color: c ? '#fff' : INK, transform: 'rotate(-2.5deg)',
     boxShadow: `0 0 70px ${c ?? 'rgba(242,196,90,'}${c ? '88' : '.6)'}, 0 24px 50px rgba(0,0,0,.6)`}}>{children}</div></Pop>
 );
-const Kick: React.FC<{at: number; en: string; children: React.ReactNode; y?: number}> = ({at, en, children, y = 330}) => (
+export const Kick: React.FC<{at: number; en: string; children: React.ReactNode; y?: number}> = ({at, en, children, y = 330}) => (
   <At x={540} y={y}><Pop at={at} y={-30}><div style={{textAlign: 'center'}}>
     <div style={{fontFamily: 'monospace', fontWeight: 800, fontSize: 26, letterSpacing: 8, color: G2, ...ltr, textShadow: sh}}>{en}</div>
     <div style={{fontFamily: 'Cairo', fontWeight: 900, fontSize: 76, color: '#fff', textShadow: sh, direction: 'rtl', whiteSpace: 'nowrap'}}>{children}</div>
@@ -87,7 +87,7 @@ const Kick: React.FC<{at: number; en: string; children: React.ReactNode; y?: num
 
 const REVIEWS: [string, 'pos' | 'neg' | 'neu'][] = [['الخدمة ممتازة وسريعة 👌', 'pos'], ['تجربة سيئة جدًا ولن أكررها', 'neg'], ['وصل الطلب أمس', 'neu'],
   ['الأكل طيب بس التوصيل تأخر', 'neg'], ['أنصح فيه بقوة 💯', 'pos'], ['ما حدا رد علي 😡', 'neg']];
-const Review: React.FC<{t: string; k?: 'pos' | 'neg' | 'neu' | null; w?: number; size?: number}> = ({t, k, w, size = 36}) => (
+export const Review: React.FC<{t: string; k?: 'pos' | 'neg' | 'neu' | null; w?: number; size?: number}> = ({t, k, w, size = 36}) => (
   <GlassD w={w} pad="16px 24px" glow={k ? C[k] : undefined} r={26}>
     <div style={{display: 'flex', alignItems: 'center', gap: 14}}>
       <span style={{fontSize: size * 0.85}}>⭐</span><span style={{fontFamily: 'Cairo', fontWeight: 800, fontSize: size, flex: 1, whiteSpace: 'nowrap'}}>{t}</span>
@@ -97,7 +97,7 @@ const Review: React.FC<{t: string; k?: 'pos' | 'neg' | 'neu' | null; w?: number;
 );
 
 // ── مشهد اختبار: بطاقة وحدة… التقييم فوق، والنتيجة بتطلع تحته ──
-const Test: React.FC<{T: (s: number) => number; bg: string; t: string; k: 'pos' | 'neg' | 'neu'; tAt: number; kAt: number; pAt: number; pct: number; label: string; n: string}> = (p) => {
+export const Test: React.FC<{T: (s: number) => number; bg: string; t: string; k: 'pos' | 'neg' | 'neu'; tAt: number; kAt: number; pAt: number; pct: number; label: string; n: string}> = (p) => {
   const f = useCurrentFrame(); const T = p.T; const on = f >= F(T(p.kAt));
   const n = Math.round(lerp(f, F(T(p.kAt)), F(T(p.pAt)), 0, p.pct, Easing.out(Easing.cubic)));
   const res = spr(f, F(T(p.kAt)), 14, 200);

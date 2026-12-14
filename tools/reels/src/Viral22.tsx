@@ -115,10 +115,13 @@ const Beats: React.FC = () => {
       <Emo at={A(15.2)} e="😱" x={880} y={1000} size={150} />
     </Beat>
     {/* 4: التعريف */}
-    <Beat a={16.35} b={22.9} punch={0.08}><Photo src="portrait.jpg" dim={0.15} pos="50% 20%" />
-      <Pos y={130}><Pop at={A(16.6)} s={1.4}><div style={{padding: '12px 40px 18px', borderRadius: 24, background: 'rgba(10,9,7,.75)', border: `2px solid ${G2}`, textAlign: 'center'}}>
-        <div style={{fontFamily: 'Cairo', fontWeight: 800, fontSize: 70, color: '#fff'}}>محمد أبو سعادة</div>
-        <div style={{fontFamily: MONO, fontWeight: 700, fontSize: 28, letterSpacing: 5, color: G2, ...ltr}}>AI AGENT ENGINEER</div></div></Pop></Pos>
+    <Beat a={16.35} b={22.9} punch={0.08}><Photo src="cine21/laptop.jpg" dim={0.45} />
+      <Pos y={250}><Pop at={A(16.6)} s={0.5} y={40}><div style={{display: 'flex', alignItems: 'center', gap: 28, padding: '22px 44px 22px 22px', borderRadius: 999, background: 'rgba(10,9,7,.78)', border: `2.5px solid ${G2}`, boxShadow: '0 0 50px rgba(242,196,90,.3), 0 20px 50px rgba(0,0,0,.6)', direction: 'rtl'}}>
+        <Img src={staticFile('avatar.jpg')} style={{width: 150, height: 150, borderRadius: '50%', objectFit: 'cover', border: `4px solid ${G2}`}} />
+        <div><div style={{fontFamily: 'Cairo', fontWeight: 800, fontSize: 62, color: '#fff', lineHeight: 1.2}}>محمد أبو سعادة</div>
+          <div style={{fontFamily: 'Cairo', fontWeight: 800, fontSize: 32, color: G2}}>مهندس ومدرّب ذكاء اصطناعي</div>
+          <div style={{fontFamily: MONO, fontWeight: 700, fontSize: 22, letterSpacing: 5, color: '#b9b0a0', ...ltr, textAlign: 'right'}}>AI AGENT ENGINEER</div></div>
+      </div></Pop></Pos>
     </Beat>
     <Beat a={22.9} b={28.6}><Dark />
       <Pos y={200}><Pop at={A(23.0)} s={1.6}><Huge size={110} c="#fff">30 يوم · 30 تطبيق</Huge></Pop></Pos>

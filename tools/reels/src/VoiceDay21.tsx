@@ -25,9 +25,9 @@ const CineBG: React.FC<{src: string; z?: [number, number]; x?: [number, number];
   const fin = Math.min(1, f / 10);
   return <AbsoluteFill style={{overflow: 'hidden', background: '#050505'}}>
     <Img src={staticFile(`cine21/${src}`)} style={{position: 'absolute', left: -180, top: 0, width: 1440, height: 1920, objectFit: 'cover',
-      transform: `translate(${x[0] + (x[1] - x[0]) * e}px,${y[0] + (y[1] - y[0]) * e}px) scale(${s}) ${flip ? 'scaleX(-1)' : ''}`, opacity: fin, filter: `contrast(1.05) saturate(1.05) ${blur ? `blur(${blur}px)` : ''} brightness(${1 - dim})`}} />
-    <AbsoluteFill style={{background: 'radial-gradient(120% 80% at 50% 50%,transparent 45%,rgba(0,0,0,.75))'}} />
-    <AbsoluteFill style={{background: 'linear-gradient(180deg,rgba(5,5,5,.85) 0%,rgba(5,5,5,.25) 22%,transparent 40%,transparent 58%,rgba(5,5,5,.8) 74%,rgba(5,5,5,.95) 100%)'}} />
+      transform: `translate(${x[0] + (x[1] - x[0]) * e}px,${y[0] + (y[1] - y[0]) * e}px) scale(${s}) ${flip ? 'scaleX(-1)' : ''}`, opacity: fin, filter: `brightness(${1.14 - dim}) saturate(.88) contrast(.96) ${blur ? `blur(${blur}px)` : ''}`}} />
+    <AbsoluteFill style={{background: 'radial-gradient(130% 90% at 50% 50%,transparent 60%,rgba(0,0,0,.35))'}} />
+    <AbsoluteFill style={{background: 'linear-gradient(180deg,rgba(5,5,5,.55) 0%,transparent 16%,transparent 66%,rgba(5,5,5,.55) 82%,rgba(5,5,5,.8) 100%)'}} />
     <Dust />
   </AbsoluteFill>;
 };
@@ -102,7 +102,7 @@ const Test: React.FC<{T: (s: number) => number; bg: string; t: string; k: 'pos' 
   const n = Math.round(lerp(f, F(T(p.kAt)), F(T(p.pAt)), 0, p.pct, Easing.out(Easing.cubic)));
   const res = spr(f, F(T(p.kAt)), 14, 200);
   return <AbsoluteFill>
-    <CineBG src={p.bg} z={[1.1, 1.0]} dim={0.4} />
+    <CineBG src={p.bg} z={[1.1, 1.0]} dim={0.1} />
     <At x={540} y={760}><Pop at={T(p.tAt)} y={50} from={0.85}><GlassD w={900} pad="34px 40px" glow={on ? C[p.k] : undefined}>
       <div style={{fontFamily: 'monospace', fontWeight: 800, fontSize: 26, letterSpacing: 6, color: G2, ...ltr, textAlign: 'right'}}>REVIEW {p.n}</div>
       <div style={{fontFamily: 'Cairo', fontWeight: 900, fontSize: 60, marginTop: 8}}>{p.t}</div>
@@ -132,7 +132,7 @@ export const S21: Record<string, SceneFC> = {
   intro: ({t0}) => {
     const T = (s: number) => s - t0;
     return <AbsoluteFill>
-      <CineBG src="brain2.jpg" z={[1.08, 1.0]} dur={10} dim={0.35} />
+      <CineBG src="brain2.jpg" z={[1.08, 1.0]} dur={10} dim={0.1} />
       <At x={540} y={720}><Pop at={T(8.12)} y={60}><GlassD w={880} pad="34px 36px">
         <div style={{display: 'flex', alignItems: 'center', gap: 32}}>
           <Img src={staticFile('avatar.jpg')} style={{width: 200, height: 200, borderRadius: '50%', objectFit: 'cover', border: `5px solid ${G2}`}} />
@@ -150,7 +150,7 @@ export const S21: Record<string, SceneFC> = {
   hf: ({t0}) => {
     const T = (s: number) => s - t0;
     return <AbsoluteFill>
-      <CineBG src="brain.jpg" z={[1.12, 1.0]} dur={7} dim={0.25} />
+      <CineBG src="brain.jpg" z={[1.12, 1.0]} dur={7} dim={0.1} />
       <At x={540} y={760}><Pop at={T(21.0)} y={60}><GlassD w={860} pad="34px 36px">
         <div style={{textAlign: 'center'}}>
           <div style={{fontSize: 110}}>🤗</div>
@@ -170,11 +170,11 @@ export const S21: Record<string, SceneFC> = {
     const f = useCurrentFrame(); const T = (s: number) => s - t0;
     const n = Math.round(lerp(f, F(T(49.3)), F(T(51.0)), 0, 1000, Easing.out(Easing.cubic)));
     return <AbsoluteFill>
-      <CineBG src="pile.jpg" z={[1.0, 1.12]} dur={5} dim={0.35} />
-      <At x={540} y={740}><Pop at={T(49.0)} from={0.6}><div style={{textAlign: 'center'}}>
+      <CineBG src="pile.jpg" z={[1.0, 1.12]} dur={5} dim={0.1} />
+      <At x={540} y={740}><Pop at={T(49.0)} from={0.6}><GlassD pad="20px 60px" style={{background: 'rgba(10,10,10,.55)'}}><div style={{textAlign: 'center'}}>
         <div style={{fontFamily: 'Cairo', fontWeight: 900, fontSize: 230, lineHeight: 1, ...goldTxt, ...ltr}}>{n.toLocaleString('en-US')}</div>
         <div style={{fontFamily: 'Cairo', fontWeight: 900, fontSize: 64, color: '#fff', textShadow: sh, marginTop: 10}}>تعليق… بثواني ⚡</div>
-      </div></Pop></At>
+      </div></GlassD></Pop></At>
     </AbsoluteFill>;
   },
 
@@ -183,7 +183,7 @@ export const S21: Record<string, SceneFC> = {
     const f = useCurrentFrame(); const T = (s: number) => s - t0; const negOn = f >= F(T(61.71));
     const U: [string, string, number][] = [['🛒', 'متجر', 56.11], ['🍽️', 'مطعم', 57.03], ['🏥', 'عيادة', 58.03]];
     return <AbsoluteFill>
-      <CineBG src="brain3.jpg" z={[1.1, 1.0]} dur={8} dim={0.45} />
+      <CineBG src="brain3.jpg" z={[1.1, 1.0]} dur={8} dim={0.1} />
       {U.map(([ic, ar, at], i) => <At key={i} x={210 + i * 330} y={720}><Pop at={T(at)} from={0.5} y={40}><div style={{opacity: negOn ? 0.3 : 1}}><GlassD w={280} pad="30px 10px">
         <div style={{textAlign: 'center'}}><div style={{fontSize: 100}}>{ic}</div><div style={{fontFamily: 'Cairo', fontWeight: 900, fontSize: 52}}>{ar}</div></div></GlassD></div></Pop></At>)}
       <At x={540} y={1000}><GoldBox at={T(61.71)} c={C.neg} size={72}>ابدأ بالسلبي</GoldBox></At>
@@ -196,7 +196,7 @@ export const S21: Record<string, SceneFC> = {
     const R: [React.ReactNode, number][] = [[<>استعمل نموذج مدرّب على العربي</>, 65.65], [<>الثقة تحت <span style={ltr}>80%</span>؟ راجعه بعينك</>, 70.2], [<>«المحايد» مش دايمًا تمام</>, 74.21]];
     const cur = R.reduce((a, [, at], i) => (f >= F(T(at)) ? i : a), -1);
     return <AbsoluteFill>
-      <CineBG src="brain.jpg" z={[1.1, 1.0]} dur={15} blur={14} dim={0.5} />
+      <CineBG src="brain.jpg" z={[1.1, 1.0]} dur={15} blur={14} dim={0.1} />
       <At x={540} y={420}><GoldBox at={T(62.59)} size={90}>احفظ 3 قواعد</GoldBox></At>
       {R.map(([t, at], i) => <At key={i} x={540} y={640 + i * 170}><Pop at={T(at)} y={40} from={0.8}><div style={{opacity: i === cur ? 1 : 0.4, transition: 'none'}}><GlassD w={900} pad="22px 30px" glow={i === cur ? 'rgba(242,196,90,.6)' : undefined}>
         <div style={{display: 'flex', alignItems: 'center', gap: 26}}><span style={{fontFamily: 'monospace', fontWeight: 800, fontSize: 60, color: G2, ...ltr}}>0{i + 1}</span>
@@ -208,7 +208,7 @@ export const S21: Record<string, SceneFC> = {
   cta: ({t0}) => {
     const f = useCurrentFrame(); const T = (s: number) => s - t0; const click = F(T(82.2)) + 10; const pressed = f > click;
     return <AbsoluteFill>
-      <CineBG src="hook.jpg" z={[1.0, 1.1]} dur={5} flip dim={0.45} />
+      <CineBG src="hook.jpg" z={[1.0, 1.1]} dur={5} flip dim={0.1} />
       <At x={540} y={560}><Slam at={T(79.06)} size={120}>بدك الكود؟</Slam></At>
       <At x={540} y={760}><GoldBox at={T(80.33)} size={110}>اكتب «تصنيف»</GoldBox></At>
       <At x={540} y={1020}><Pop at={T(82.2)} from={0.5}><div style={{fontFamily: 'Cairo', fontWeight: 900, fontSize: 58, padding: '10px 64px', borderRadius: 60,

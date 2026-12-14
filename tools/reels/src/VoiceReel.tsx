@@ -456,7 +456,7 @@ export const VoiceReel: React.FC<{day: number; variant?: string}> = ({day, varia
   return (
     <AbsoluteFill style={{background: '#000', fontFamily: 'Cairo'}}>
       {(P as any).captionStyle === 'signal' ? <SignalBG /> : null}
-      {(P as any).captionStyle === 'signal' ? <SigPunch plan={P}>{scenes}</SigPunch> : P.pro ? <ProFx plan={P}>{WD ? <WD plan={P} /> : null}{scenes}{(P as any).captionStyle === 'story' ? null : <BassGlow src={mix} />}</ProFx> : <>{WD ? <WD plan={P} /> : null}{scenes}</>}
+      {(P as any).captionStyle === 'signal' ? <SigPunch plan={P}>{scenes}</SigPunch> : P.pro ? <ProFx plan={P}>{WD ? <WD plan={P} /> : null}{scenes}{(P as any).captionStyle === 'story' || (P as any).noGlow ? null : <BassGlow src={mix} />}</ProFx> : <>{WD ? <WD plan={P} /> : null}{scenes}</>}
       <Captions plan={P} kinds={KD} />
       {(P as any).follow ? <Sequence from={Math.round(((P as any).follow[0] + P.off) * FPS)} durationInFrames={Math.round(((P as any).follow[1] + 1) * FPS)}>
         <FollowCard at={0} hold={Math.round((P as any).follow[1] * FPS)} top={290} /></Sequence> : null}

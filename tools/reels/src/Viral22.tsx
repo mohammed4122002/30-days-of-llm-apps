@@ -325,7 +325,7 @@ const Beats: React.FC = () => {
     <Beat a={130.8} b={140.6}><Dark />
       <Pos y={180}>
         <Pop at={A(130.9)} s={0.5} y={40}><Glass w={940}><div style={{display: 'flex', alignItems: 'center', gap: 24, direction: 'rtl'}}><span style={{fontSize: 70}}>🧹</span><div style={{flex: 1, fontFamily: 'Cairo', fontWeight: 800, fontSize: 56, color: '#fff'}}>شيل المكرر قبل ما تقسم</div></div>
-          <div style={{fontFamily: MONO, fontSize: 30, color: G2, ...ltr, marginTop: 8}}>ds.unique() → split ✓</div></Glass></Pop>
+          <div style={{fontFamily: MONO, fontSize: 30, color: G2, ...ltr, marginTop: 8}}>df.drop_duplicates() → split ✓</div></Glass></Pop>
         <div style={{height: 40}} />
         <Pop at={A(132.9)} s={0.5} y={40}><Glass w={940}><div style={{display: 'flex', alignItems: 'center', gap: 24, direction: 'rtl'}}><span style={{fontSize: 70}}>🌈</span><div style={{fontFamily: 'Cairo', fontWeight: 800, fontSize: 56, color: '#fff'}}>ونوّع:</div></div>
           <div style={{display: 'flex', flexWrap: 'wrap', gap: 16, marginTop: 18, direction: 'rtl'}}>{[['🗣️ لهجات', 133.9], ['📏 جمل قصيرة وطويلة', 135.0], ['🧠 حالات صعبة', 138.0]].map(([w, t]) => <Pop key={w as string} at={A(t as number)} s={2} rot={-6}>

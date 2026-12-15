@@ -1,6 +1,7 @@
 // ريل اليوم 23 (LoRA) — ستايل «فايرل»: لقطة جديدة كل 2-3 ثواني، زوم ضربات، كابشن ضخم كلمة بكلمة، ستيكرات إيموجي، شريط تقدّم.
 import React from 'react';
-import {AbsoluteFill, Audio, Easing, Img, interpolate, random, spring, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Audio, Easing, Img, interpolate, OffthreadVideo, random, Sequence, spring, staticFile, useCurrentFrame} from 'remotion';
+const BeatStart = React.createContext(0);
 import P from './voiceDay23.json';
 
 const FPS = 30, SP = (P as any).speed ?? 1, OFF = P.off;
@@ -24,14 +25,25 @@ const Beat: React.FC<{a: number; b: number; children: React.ReactNode; punch?: n
   const q = interpolate(f, [fa, fa + 6], [0, 1], {...CL, easing: Easing.out(Easing.cubic)}); const dir = random(`w${a}`) > 0.5 ? 1 : -1;
   const sw = interpolate(f, [fa, fa + 14], [-0.4, 1.4], CL);
   return <AbsoluteFill style={{transform: `translateX(${(1 - q) * dir * 260}px) scale(${1 + punch * (1 - p) + drift})`, filter: q < 1 ? `blur(${(1 - q) * 14}px)` : undefined}}>
-    {children}
+    <BeatStart.Provider value={fa}>{children}</BeatStart.Provider>
     {sw < 1.35 ? <AbsoluteFill style={{background: `linear-gradient(115deg, transparent ${sw * 100 - 18}%, rgba(255,226,150,.28) ${sw * 100}%, transparent ${sw * 100 + 18}%)`, mixBlendMode: 'screen', pointerEvents: 'none'}} /> : null}
   </AbsoluteFill>;
 };
-const Photo: React.FC<{src: string; dim?: number; pos?: string}> = ({src, dim = 0.25, pos = 'center'}) => (
-  <AbsoluteFill><Img src={staticFile(src)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: pos, filter: 'brightness(1.05) saturate(.95) contrast(1.05)'}} />
-    <AbsoluteFill style={{background: `linear-gradient(180deg, rgba(0,0,0,${dim}) 0%, rgba(0,0,0,${dim * 0.4}) 40%, rgba(0,0,0,${dim + 0.35}) 100%)`}} /></AbsoluteFill>
-);
+// شرارات ذهبية طايرة فوق المشهد (حياة)
+const Embers: React.FC = () => {
+  const f = useCurrentFrame();
+  return <AbsoluteFill style={{pointerEvents: 'none', mixBlendMode: 'screen'}}>{Array.from({length: 26}).map((_, i) => {
+    const sp = 1.2 + random(`es${i}`) * 2.4; const x0 = random(`ex${i}`) * 1080; const y = 1920 - ((random(`ey${i}`) * 1920 + f * sp) % 2100);
+    const x = x0 + Math.sin(f / (18 + i) + i) * 40; const r = 3 + random(`er${i}`) * 7; const tw = 0.5 + 0.5 * Math.sin(f / 5 + i * 1.7);
+    return <div key={i} style={{position: 'absolute', left: x, top: y, width: r, height: r, borderRadius: '50%', background: '#FFD98A', opacity: 0.35 + 0.55 * tw, boxShadow: `0 0 ${r * 3}px ${r}px rgba(242,180,70,.55)`}} />;})}</AbsoluteFill>;
+};
+const Photo: React.FC<{src: string; dim?: number; pos?: string}> = ({src, dim = 0.25, pos = 'center'}) => {
+  const fa = React.useContext(BeatStart); const vid = src.replace(/\.jpg$/, '.mp4'); const st: React.CSSProperties = {width: '100%', height: '100%', objectFit: 'cover', objectPosition: pos, filter: 'brightness(1.05) saturate(.95) contrast(1.05)'};
+  return <AbsoluteFill>
+    {src.startsWith('v23/') ? <Sequence from={fa} layout="none"><OffthreadVideo muted src={staticFile(vid)} style={st} /></Sequence> : <Img src={staticFile(src)} style={st} />}
+    <Embers />
+    <AbsoluteFill style={{background: `linear-gradient(180deg, rgba(0,0,0,${dim}) 0%, rgba(0,0,0,${dim * 0.4}) 40%, rgba(0,0,0,${dim + 0.35}) 100%)`}} /></AbsoluteFill>;
+};
 const Dark: React.FC<{glow?: string}> = ({glow = 'rgba(242,196,90,.22)'}) => {
   const f = useCurrentFrame();
   return <AbsoluteFill style={{background: `radial-gradient(ellipse at 50% 36%, ${glow}, transparent 62%), linear-gradient(180deg,#15120c,#070605)`}}>

@@ -37,8 +37,8 @@ const Embers: React.FC = () => {
     const x = x0 + Math.sin(f / (18 + i) + i) * 40; const r = 3 + random(`er${i}`) * 7; const tw = 0.5 + 0.5 * Math.sin(f / 5 + i * 1.7);
     return <div key={i} style={{position: 'absolute', left: x, top: y, width: r, height: r, borderRadius: '50%', background: '#FFD98A', opacity: 0.35 + 0.55 * tw, boxShadow: `0 0 ${r * 3}px ${r}px rgba(242,180,70,.55)`}} />;})}</AbsoluteFill>;
 };
-const Photo: React.FC<{src: string; dim?: number; pos?: string}> = ({src, dim = 0.25, pos = 'center'}) => {
-  const fa = React.useContext(BeatStart); const vid = src.replace(/\.jpg$/, '.mp4'); const st: React.CSSProperties = {width: '100%', height: '100%', objectFit: 'cover', objectPosition: pos, filter: 'brightness(1.05) saturate(.95) contrast(1.05)'};
+const Photo: React.FC<{src: string; dim?: number; pos?: string; t0?: number}> = ({src, dim = 0.25, pos = 'center', t0}) => {
+  const fa = t0 === undefined ? React.useContext(BeatStart) : A(t0); const vid = src.replace(/\.jpg$/, '.mp4'); const st: React.CSSProperties = {width: '100%', height: '100%', objectFit: 'cover', objectPosition: pos, filter: 'brightness(1.05) saturate(.95) contrast(1.05)'};
   return <AbsoluteFill>
     {src.startsWith('v23/') ? <Sequence from={fa} layout="none"><OffthreadVideo muted src={staticFile(vid)} style={st} /></Sequence> : <Img src={staticFile(src)} style={st} />}
     <Embers />
@@ -167,7 +167,7 @@ const Beats: React.FC = () => {
     {/* 0: الخطّاف */}
     <Beat a={0} b={3.3}><Photo src="v23/gpu.jpg" dim={0.3} />
       <Pos y={250}><Pop at={A(0)} s={1.6}><Huge size={120} c="#fff">قالولي:</Huge></Pop><Pop at={A(0.7)} s={1.6}><Huge size={120}>بدك تدرّب نموذج؟</Huge></Pop></Pos></Beat>
-    <Beat a={3.3} b={5.6} punch={0.2}><Photo src="v23/gpu.jpg" dim={0.45} pos="center 60%" />
+    <Beat a={3.3} b={5.6} punch={0.2}><Photo src="v23/gpu.jpg" dim={0.45} pos="center 60%" t0={0} />
       <Pos y={230}><Pop at={A(3.6)} s={2.2}><Huge size={110} c="#fff">كرت شاشة</Huge></Pop><Pop at={A(4.4)} s={2.2} rot={-3}><Huge size={150}>بآلاف الدولارات</Huge></Pop></Pos>
       <Emo at={A(4.8)} e="💸" x={860} y={160} size={150} /><Emo at={A(5.0)} e="😵" x={200} y={160} size={130} rot={10} /></Beat>
     {/* 1: الكشف */}

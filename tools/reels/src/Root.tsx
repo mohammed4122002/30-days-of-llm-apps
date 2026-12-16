@@ -18,6 +18,7 @@ import {KitTest} from './KitTest';
 import {Studio22, studio22Frames} from './Studio22';
 import {Viral22, viral22Frames} from './Viral22';
 import {Viral23, viral23Frames} from './Viral23';
+import {Viral24, viral24Frames} from './Viral24';
 
 export const Root: React.FC = () => (
   <>
@@ -79,6 +80,7 @@ export const Root: React.FC = () => (
     <Composition id="Voice21" component={VoiceReel} defaultProps={{day: 21}} durationInFrames={voiceFrames(21)} fps={30} width={W} height={H} />
     <Composition id="Viral22" component={Viral22} durationInFrames={viral22Frames} fps={30} width={W} height={H} />
       <Composition id="Viral23" component={Viral23} durationInFrames={viral23Frames} fps={30} width={W} height={H} />
+      <Composition id="Viral24" component={Viral24} durationInFrames={viral24Frames} fps={30} width={W} height={H} />
     <Composition id="Studio22" component={Studio22} durationInFrames={studio22Frames} fps={30} width={W} height={H} />
     <Composition id="Voice14" component={VoiceReel} defaultProps={{day: 14}} durationInFrames={voiceFrames(14)} fps={30} width={W} height={H} />
     <Composition id="Voice15" component={VoiceReel} defaultProps={{day: 15}} durationInFrames={voiceFrames(15)} fps={30} width={W} height={H} />

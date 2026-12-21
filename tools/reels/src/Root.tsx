@@ -20,7 +20,9 @@ import {Viral22, viral22Frames} from './Viral22';
 import {Viral23, viral23Frames} from './Viral23';
 import {Viral24, viral24Frames} from './Viral24';
 import {Viral25, viral25Frames} from './Viral25';
+import {Test3D} from './three/Test3D';
 import {Viral26, viral26Frames} from './Viral26';
+import {Viral27, viral27Frames} from './Viral27';
 
 export const Root: React.FC = () => (
   <>
@@ -85,6 +87,8 @@ export const Root: React.FC = () => (
       <Composition id="Viral24" component={Viral24} durationInFrames={viral24Frames} fps={30} width={W} height={H} />
       <Composition id="Viral25" component={Viral25} durationInFrames={viral25Frames} fps={30} width={W} height={H} />
       <Composition id="Viral26" component={Viral26} durationInFrames={viral26Frames} fps={30} width={W} height={H} />
+      <Composition id="Viral27" component={Viral27} durationInFrames={viral27Frames} fps={30} width={W} height={H} />
+      <Composition id="Test3D" component={Test3D} durationInFrames={180} fps={30} width={W} height={H} />
     <Composition id="Studio22" component={Studio22} durationInFrames={studio22Frames} fps={30} width={W} height={H} />
     <Composition id="Voice14" component={VoiceReel} defaultProps={{day: 14}} durationInFrames={voiceFrames(14)} fps={30} width={W} height={H} />
     <Composition id="Voice15" component={VoiceReel} defaultProps={{day: 15}} durationInFrames={voiceFrames(15)} fps={30} width={W} height={H} />

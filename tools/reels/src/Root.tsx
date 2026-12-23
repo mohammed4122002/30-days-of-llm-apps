@@ -25,6 +25,7 @@ import {Test3D} from './three/Test3D';
 import {Viral26, viral26Frames} from './Viral26';
 import {Viral27, viral27Frames} from './Viral27';
 import {Doodle28, doodle28Frames} from './Doodle28';
+import {Face1, face1Frames} from './Face1';
 import {Carousel28, CAR28, Cover28} from './Carousel28';
 
 export const Root: React.FC = () => (
@@ -92,6 +93,7 @@ export const Root: React.FC = () => (
       <Composition id="Viral26" component={Viral26} durationInFrames={viral26Frames} fps={30} width={W} height={H} />
       <Composition id="Cover28" component={Cover28} durationInFrames={30} fps={30} width={1080} height={1920} />
       <Composition id="Carousel28" component={Carousel28} durationInFrames={CAR28 * 30} fps={30} width={1080} height={1440} />
+      <Composition id="Face1" component={Face1} durationInFrames={face1Frames} fps={30} width={W} height={H} />
       <Composition id="Doodle28" component={Doodle28} durationInFrames={doodle28Frames} fps={30} width={W} height={H} />
       <Composition id="Viral27" component={Viral27} durationInFrames={viral27Frames} fps={30} width={W} height={H} />
       <Composition id="MascotTest" component={MascotTest} durationInFrames={120} fps={30} width={1080} height={1920} />

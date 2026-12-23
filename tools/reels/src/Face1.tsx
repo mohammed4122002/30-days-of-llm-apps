@@ -31,10 +31,10 @@ const PUNCH = [3.6, 18.62, 30.1, 43.45, 60.65, 64.3];
 const FaceVideo: React.FC<{pip?: boolean}> = ({pip}) => {
   const f = useCurrentFrame(); const t = f / 30;
   const z = PUNCH.reduce((acc, p) => acc + interpolate(t, [p, p + 0.15, p + 1.6, p + 2.0], [0, 0.12, 0.12, 0], CL), 0);
-  const st: React.CSSProperties = pip ? {position: 'absolute', width: 460, height: 818, left: 40, bottom: -120} : {position: 'absolute', width: 1080, height: 1920, left: 0, top: 230, transform: `scale(${0.96 + z})`, transformOrigin: '50% 25%'};
+  const st: React.CSSProperties = pip ? {position: 'absolute', width: 460, height: 818, left: 40, bottom: -120} : {position: 'absolute', width: 1080, height: 1920, left: 0, top: 230, transform: `scale(${0.94 + z})`, transformOrigin: '50% 25%'};
   return <div style={st}>{(EDLJ.edl as number[][]).map(([a, b, o], i) =>
     <Sequence key={i} from={F(o)} durationInFrames={Math.max(1, F(o + b - a) - F(o))} layout="none">
-      <OffthreadVideo transparent muted src={staticFile('face1/face_alpha.webm')} startFrom={F(a)} style={{width: '100%', height: '100%', transform: 'scaleX(-1)'}} />
+      <OffthreadVideo transparent muted src={staticFile('face1/face_hq.webm')} startFrom={F(a)} style={{width: '100%', height: '100%', transform: 'scaleX(-1)'}} />
     </Sequence>)}</div>;
 };
 // خلفية مشاهد الوجه: ورق + إطار خردلي وراه + دودلز طايرة

@@ -4,7 +4,8 @@ import {AbsoluteFill, Audio, Img, interpolate, Sequence, staticFile, useCurrentF
 import './brand/fonts';
 import P from './voiceDay28.json';
 import AMP from './amp28.json';
-import {Mascot, Pose, Face} from './brand/Mascot';
+import {Pose, Face} from './brand/Mascot';
+import {Buddy as Mascot, BFace, SpeedLines} from './brand/Buddy';
 import {Paper, Doodle, Title, Mark, Squiggle, Card, Sticker, Dashed, Burst, Wipe, INK, GOLD, CREAM, SOFT, MUTED, BAD, OK, CUT, DISPLAY, BODY, MARKER, MONO, CL, ltr, useSp} from './brand/Kit';
 
 const OFF = P.off;
@@ -66,11 +67,11 @@ const Captions: React.FC = () => {
 };
 
 // ── الشخصية: وضعية وتعبير حسب الوقت، والتم مع الصوت ──
-type MS = [number, Pose, Face];
-const MOODS: MS[] = [[0, 'point', 'smile'], [8.07, 'thumbs', 'laugh'], [11.6, 'shrug', 'wow'], [15.82, 'wave', 'smile'], [19, 'point', 'smile'], [25.56, 'shrug', 'worried'], [38.28, 'point', 'smile'],
+type MS = [number, Pose, BFace];
+const MOODS: MS[] = [[0, 'point', 'smile'], [8.07, 'thumbs', 'stars'], [11.6, 'shrug', 'wow'], [15.82, 'wave', 'smile'], [19, 'point', 'smile'], [25.56, 'shrug', 'worried'], [38.28, 'point', 'smile'],
   [46.13, 'idle', 'smile'], [56.3, 'thumbs', 'wink'], [62.84, 'point', 'smile'], [76.21, 'idle', 'smile'], [86.25, 'shrug', 'laugh'], [88.51, 'think', 'worried'], [91.9, 'point', 'smile'],
-  [98, 'think', 'smile'], [103.92, 'point', 'smile'], [117.1, 'thumbs', 'laugh'], [121.46, 'shrug', 'wow'], [126.4, 'point', 'worried'], [135.04, 'think', 'smile'], [144.16, 'thumbs', 'laugh'],
-  [146.55, 'point', 'wow'], [157.42, 'thumbs', 'smile'], [161.54, 'point', 'smile'], [163.46, 'idle', 'wink'], [169.23, 'wave', 'smile']];
+  [98, 'think', 'smile'], [103.92, 'point', 'smile'], [117.1, 'thumbs', 'stars'], [121.46, 'shrug', 'wow'], [126.4, 'point', 'worried'], [135.04, 'think', 'smile'], [144.16, 'thumbs', 'laugh'],
+  [146.55, 'point', 'stars'], [157.42, 'thumbs', 'smile'], [161.54, 'point', 'smile'], [163.46, 'idle', 'wink'], [169.23, 'wave', 'smile']];
 const Host: React.FC = () => {
   const f = useCurrentFrame(); const t = f / 30 - OFF;
   const m = [...MOODS].reverse().find(x => t >= x[0]) || MOODS[0];
@@ -78,9 +79,22 @@ const Host: React.FC = () => {
   // كبير بالنص بالمقدّمة والختام، وصغير بالزاوية بباقي الريل
   const big = (t >= 15.82 && t < 19) || t >= 169.23;
   const k = interpolate(t, [15.6, 16.1, 18.8, 19.3, 169, 169.6], [0, 1, 1, 0, 0, 1], CL);
-  const size = 420 + k * 260, x = interpolate(k, [0, 1], [610, 1080 / 2 - size / 2]), y = 1920 - size * 1.2 + 30 + k * -40;
+  const size = 440 + k * 260, x = interpolate(k, [0, 1], [610, 1080 / 2 - size / 2]), y = 1920 - size * 1.25 + 30 + k * -60;
   const enter = useSp(0, 12, 160);
-  return <div style={{position: 'absolute', left: x, top: y + (1 - enter) * 500, zIndex: 5}}><Mascot size={size} pose={m[1]} face={m[2]} mouth={mouth} blinkSeed={3} /></div>;
+  // «بوب» مع كل تغيير تعبير + خطوط سرعة بلحظات الحماس
+  const since = f - Math.round((m[0] + OFF) * 30);
+  const pop = since < 0 ? 1 : Math.min(1, since / 9);
+  const sq = Math.sin(pop * Math.PI) * 0.14, wob = Math.sin(since / 2) * (1 - pop) * 6;
+  const hype = m[2] === 'stars' || m[2] === 'wow' || m[2] === 'laugh';
+  const lo = hype ? interpolate(since, [0, 6, 50, 64], [0, 0.9, 0.9, 0], CL) : 0;
+  const marks = since >= 0 && since < 16;
+  return <div style={{position: 'absolute', left: x, top: y + (1 - enter) * 500, width: size, height: size * 1.25, zIndex: 5}}>
+    {lo > 0 ? <div style={{position: 'absolute', left: -size * 0.25, top: -size * 0.35, width: size * 1.5, height: size * 1.5, display: 'flex', alignItems: 'center', justifyContent: 'center'}}><SpeedLines size={size * 1.5} o={lo} /></div> : null}
+    {marks ? <svg viewBox="0 0 100 100" width={size * 0.3} height={size * 0.3} style={{position: 'absolute', left: -size * 0.02, top: size * 0.02, opacity: 1 - since / 16}}>
+      {[[-50, 30], [-20, 18], [10, 30]].map(([a, l], j) => { const r = (a * Math.PI) / 180; return <line key={j} x1={60 + Math.sin(r) * 20} y1={70 - Math.cos(r) * 20} x2={60 + Math.sin(r) * (20 + l)} y2={70 - Math.cos(r) * (20 + l)} stroke={INK} strokeWidth={7} strokeLinecap="round" />; })}
+    </svg> : null}
+    <div style={{transform: `scale(${1 + sq}, ${1 - sq * 0.6}) rotate(${wob}deg)`, transformOrigin: '50% 100%'}}><Mascot size={size} pose={m[1]} face={m[2]} mouth={mouth} blinkSeed={3} /></div>
+  </div>;
 };
 
 // ── الإطار الثابت: شعار البراند + اليوم + شريط تقدّم ──

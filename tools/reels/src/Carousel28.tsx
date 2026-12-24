@@ -2,7 +2,8 @@
 import React from 'react';
 import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
 import './brand/fonts';
-import {Mascot, Pose, Face} from './brand/Mascot';
+import {Pose, Face} from './brand/Mascot';
+import {Buddy as Mascot} from './brand/Buddy';
 import {Paper, Doodle, Title, Mark, Squiggle, Card, Sticker, INK, GOLD, SOFT, MUTED, BAD, CUT, DISPLAY, BODY, MARKER, MONO, ltr} from './brand/Kit';
 
 export const CAR28 = 12;
@@ -96,7 +97,7 @@ export const Carousel28: React.FC = () => {
     <div style={{position: 'absolute', top: 50, left: 56, transform: 'rotate(-4deg)', background: INK, color: GOLD, fontFamily: MARKER, fontSize: 36, padding: '6px 22px 10px', borderRadius: CUT, boxShadow: `6px 6px 0 ${GOLD}`, ...ltr}}>DAY 28/30</div>
     {s.body(a)}
     {/* الشخصية + فقاعة كلام */}
-    <div style={{position: 'absolute', left: 30, bottom: -40}}><Mascot size={300} pose={s.pose} face={s.face} mouth={0.35} blinkSeed={i + 5} /></div>
+    <div style={{position: 'absolute', left: 30, bottom: -10}}><Mascot size={290} pose={s.pose} face={s.face} mouth={0.35} blinkSeed={i + 5} /></div>
     {s.say ? <div style={{position: 'absolute', left: 330, bottom: 150, background: '#fff', border: `5px solid ${INK}`, borderRadius: CUT, padding: '10px 28px 16px', fontFamily: DISPLAY, fontWeight: 700, fontSize: 42, direction: 'rtl', boxShadow: `8px 8px 0 ${GOLD}`, transform: 'rotate(-2deg)'}}>{s.say}
       <div style={{position: 'absolute', left: -26, bottom: 18, width: 0, height: 0, borderTop: '14px solid transparent', borderBottom: '14px solid transparent', borderRight: `26px solid ${INK}`}} /></div> : null}
     {/* نقاط الصفحات */}
